@@ -40,6 +40,7 @@ return [
         'email_invalid' => 'Please provide a valid email format.',
         'message_required' => 'Message content is required.',
         'message_min' => 'Message must be at least 10 characters long.',
+        'validation_error_heading' => 'Please review the highlighted fields below:',
     ],
     'projects' => [
         'all' => 'All Work',

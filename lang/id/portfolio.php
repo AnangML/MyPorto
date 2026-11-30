@@ -40,6 +40,7 @@ return [
         'email_invalid' => 'Format email tidak valid.',
         'message_required' => 'Isi pesan wajib diisi.',
         'message_min' => 'Pesan minimal terdiri dari 10 karakter.',
+        'validation_error_heading' => 'Mohon periksa kembali isian formulir berikut:',
     ],
     'projects' => [
         'all' => 'Semua Karya',

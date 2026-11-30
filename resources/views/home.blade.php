@@ -659,11 +659,22 @@
                     </div>
                 @endif
 
+                @if($errors->any())
+                    <div class="mb-6 p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 text-xs space-y-1.5">
+                        <p class="font-semibold">{{ __('portfolio.contact.validation_error_heading') }}</p>
+                        <ul class="list-disc list-inside space-y-0.5 text-[11px]">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
                 <form method="POST" action="{{ route('contact.store') }}" class="space-y-4">
                     @csrf
 
                     <!-- Honeypot anti-spam (hidden from real users) -->
-                    <input type="text" name="website_hp" class="hidden" tabindex="-1" autocomplete="off" />
+                    <input type="text" name="website_hp" class="hidden" tabindex="-1" autocomplete="new-password" aria-hidden="true" />
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <!-- Name Field -->
@@ -677,6 +688,7 @@
                                 name="name" 
                                 value="{{ old('name') }}" 
                                 placeholder="{{ __('portfolio.contact.name_placeholder') }}" 
+                                maxlength="100"
                                 required
                                 class="w-full px-3.5 py-2.5 rounded-xl border @error('name') border-red-400 @else border-slate-200 dark:border-slate-700 @enderror bg-slate-50/50 dark:bg-[#0F172A] text-slate-900 dark:text-white text-xs focus:outline-hidden focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
                             />
@@ -696,6 +708,7 @@
                                 name="email" 
                                 value="{{ old('email') }}" 
                                 placeholder="{{ __('portfolio.contact.email_placeholder') }}" 
+                                maxlength="150"
                                 required
                                 class="w-full px-3.5 py-2.5 rounded-xl border @error('email') border-red-400 @else border-slate-200 dark:border-slate-700 @enderror bg-slate-50/50 dark:bg-[#0F172A] text-slate-900 dark:text-white text-xs focus:outline-hidden focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
                             />
@@ -716,6 +729,7 @@
                             name="subject" 
                             value="{{ old('subject') }}" 
                             placeholder="{{ __('portfolio.contact.subject_placeholder') }}" 
+                            maxlength="200"
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-[#0F172A] text-slate-900 dark:text-white text-xs focus:outline-hidden focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
                         />
                     </div>
@@ -730,6 +744,8 @@
                             name="message" 
                             rows="4" 
                             placeholder="{{ __('portfolio.contact.message_placeholder') }}" 
+                            minlength="10"
+                            maxlength="5000"
                             required
                             class="w-full px-3.5 py-2.5 rounded-xl border @error('message') border-red-400 @else border-slate-200 dark:border-slate-700 @enderror bg-slate-50/50 dark:bg-[#0F172A] text-slate-900 dark:text-white text-xs focus:outline-hidden focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors resize-none">{{ old('message') }}</textarea>
                         @error('message')

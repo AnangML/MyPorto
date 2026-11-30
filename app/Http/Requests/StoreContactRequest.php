@@ -32,6 +32,18 @@ class StoreContactRequest extends FormRequest
     }
 
     /**
+     * Ensure validation failures scroll back to the contact section safely.
+     */
+    protected function getRedirectUrl(): string
+    {
+        $urlGenerator = $this->redirector->getUrlGenerator();
+        $previous = $urlGenerator->previous();
+        $target = str_starts_with($previous, $urlGenerator->to('/')) ? strtok($previous, '#') : route('home');
+
+        return $target.'#contact';
+    }
+
+    /**
      * Custom validation messages (bilingual support).
      */
     public function messages(): array
