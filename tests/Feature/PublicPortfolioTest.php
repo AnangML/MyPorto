@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Mail\ContactInquiryMail;
 use App\Models\ContactMessage;
 use App\Models\Post;
 use App\Models\ProfileSetting;
@@ -10,7 +9,6 @@ use App\Models\Project;
 use Database\Seeders\PortfolioSeeder;
 use Database\Seeders\TrainingSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class PublicPortfolioTest extends TestCase
@@ -179,8 +177,6 @@ class PublicPortfolioTest extends TestCase
 
     public function test_valid_contact_form_submission_is_saved(): void
     {
-        Mail::fake();
-
         $response = $this->post(route('contact.store'), [
             'name' => 'Budi Santoso',
             'email' => 'budi@example.com',
@@ -197,19 +193,10 @@ class PublicPortfolioTest extends TestCase
             'email' => 'budi@example.com',
             'status' => 'new',
         ]);
-
-        Mail::assertSent(ContactInquiryMail::class, function (ContactInquiryMail $mail): bool {
-            $recipient = ProfileSetting::current()?->email_public;
-
-            return $mail->hasTo($recipient)
-                && $mail->hasReplyTo('budi@example.com', 'Budi Santoso');
-        });
     }
 
     public function test_honeypot_spam_submission_is_silently_dropped(): void
     {
-        Mail::fake();
-
         $response = $this->post(route('contact.store'), [
             'name' => 'Spam Bot',
             'email' => 'spambot@example.com',
@@ -224,7 +211,6 @@ class PublicPortfolioTest extends TestCase
         $this->assertDatabaseMissing('contact_messages', [
             'name' => 'Spam Bot',
         ]);
-        Mail::assertNothingSent();
     }
 
     public function test_invalid_contact_form_submission_fails_validation(): void
@@ -254,28 +240,6 @@ class PublicPortfolioTest extends TestCase
 
         $response->assertRedirect(route('home').'#contact');
         $this->assertStringNotContainsString('evil.com', (string) $response->headers->get('Location'));
-    }
-
-    public function test_contact_message_is_still_saved_when_mail_transport_fails(): void
-    {
-        Mail::shouldReceive('to->send')
-            ->once()
-            ->andThrow(new \RuntimeException('SMTP server unreachable'));
-
-        $response = $this->post(route('contact.store'), [
-            'name' => 'Siti Rahma',
-            'email' => 'siti@example.com',
-            'subject' => 'Konsultasi Web',
-            'message' => 'Halo Anang, saya ingin bertanya mengenai jasa pembuatan aplikasi.',
-            'website_hp' => '',
-        ]);
-
-        $response->assertRedirect();
-        $response->assertSessionHas('success');
-        $this->assertDatabaseHas('contact_messages', [
-            'name' => 'Siti Rahma',
-            'email' => 'siti@example.com',
-        ]);
     }
 
     public function test_cv_download_route_redirects_when_file_not_uploaded(): void

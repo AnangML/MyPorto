@@ -3,12 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreContactRequest;
-use App\Mail\ContactInquiryMail;
 use App\Models\ContactMessage;
-use App\Models\ProfileSetting;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Mail;
-use Throwable;
 
 class ContactController extends Controller
 {
@@ -29,7 +25,7 @@ class ContactController extends Controller
         }
 
         // 2. Persist message with privacy-conscious hashed IP
-        $contactMessage = ContactMessage::create([
+        ContactMessage::create([
             'name' => strip_tags($validated['name']),
             'email' => $validated['email'],
             'subject' => ! empty($validated['subject']) ? strip_tags($validated['subject']) : null,
@@ -37,17 +33,6 @@ class ContactController extends Controller
             'status' => 'new',
             'ip_hash' => hash('sha256', (string) $request->ip()),
         ]);
-
-        // 3. Forward notification email when a valid public recipient email is configured
-        $recipient = ProfileSetting::current()?->email_public;
-
-        if ($recipient && filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
-            try {
-                Mail::to($recipient)->send(new ContactInquiryMail($contactMessage));
-            } catch (Throwable $exception) {
-                report($exception);
-            }
-        }
 
         return redirect()->to($target.'#contact')
             ->with('success', __('portfolio.contact.success_message'));
