@@ -34,6 +34,7 @@ return [
         'message_label' => 'Your Message',
         'message_placeholder' => 'Write your message or project requirements here...',
         'submit_button' => 'Send Message',
+        'submitting_button' => 'Sending...',
         'success_message' => 'Thank you! Your message has been sent successfully. I will get back to you shortly.',
         'name_required' => 'Your name is required.',
         'email_required' => 'A valid email address is required.',
@@ -92,6 +93,7 @@ return [
         'switch_theme' => 'Switch Theme',
         'all_rights_reserved' => 'All rights reserved.',
         'download_cv' => 'Download Resume',
+        'back_to_top' => 'Back to top',
     ],
     'cv' => [
         'page_title' => 'CV / Resume — :name',

@@ -34,6 +34,7 @@ return [
         'message_label' => 'Isi Pesan',
         'message_placeholder' => 'Tuliskan detail kebutuhan atau pesan Anda di sini...',
         'submit_button' => 'Kirim Pesan',
+        'submitting_button' => 'Mengirim...',
         'success_message' => 'Terima kasih! Pesan Anda telah berhasil terkirim dan akan segera dibalas.',
         'name_required' => 'Nama lengkap wajib diisi.',
         'email_required' => 'Alamat email wajib diisi.',
@@ -92,6 +93,7 @@ return [
         'switch_theme' => 'Ganti Tema',
         'all_rights_reserved' => 'Hak cipta dilindungi.',
         'download_cv' => 'Unduh Resume',
+        'back_to_top' => 'Kembali ke atas',
     ],
     'cv' => [
         'page_title' => 'CV / Resume — :name',

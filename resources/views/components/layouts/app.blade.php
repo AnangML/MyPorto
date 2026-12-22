@@ -1,3 +1,19 @@
+@php
+    $layoutProfile = \App\Models\ProfileSetting::current();
+    $jsonLdSameAs = array_values(array_filter([
+        $layoutProfile?->github_url ?? 'https://github.com/AnangML',
+        $layoutProfile?->linkedin_url,
+    ]));
+    $jsonLd = json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'Person',
+        'name' => $layoutProfile?->display_name ?? 'Anang Muhamad Lutfi',
+        'jobTitle' => 'Backend & Web Developer',
+        'alumniOf' => 'Universitas Pamulang',
+        'url' => url('/'),
+        'sameAs' => $jsonLdSameAs,
+    ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth overflow-x-hidden">
 <head>
@@ -6,6 +22,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ $title ?? 'Anang Muhamad Lutfi — Backend & Web Developer' }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <meta name="description" content="{{ $description ?? 'Personal portfolio of Anang Muhamad Lutfi, a Backend and Web Developer crafting reliable web systems, robust APIs, and scalable architectures.' }}">
     <link rel="canonical" href="{{ url()->current() }}" />
 
@@ -21,17 +38,7 @@
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
-    {!! json_encode([
-        '@context' => 'https://schema.org',
-        '@type' => 'Person',
-        'name' => 'Anang Muhamad Lutfi',
-        'jobTitle' => 'Backend & Web Developer',
-        'alumniOf' => 'Universitas Pamulang',
-        'url' => url('/'),
-        'sameAs' => [
-            'https://github.com/AnangML',
-        ],
-    ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+{!! $jsonLd !!}
     </script>
 
     <!-- Fonts: Inter, JetBrains Mono & Instrument Serif -->
@@ -133,9 +140,6 @@
         </div>
 
         <!-- Swiss Minimalist Architectural Footer -->
-        @php
-            $layoutProfile = \App\Models\ProfileSetting::current();
-        @endphp
         <footer class="mt-20 border-t border-zinc-200 dark:border-zinc-800 py-8 text-xs text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1.5 font-mono text-[11px]">
                 <span class="inline-flex items-center gap-2">
@@ -183,12 +187,42 @@
         </footer>
     </div>
 
+    <!-- Back to Top Button with SVG Scroll Progress Ring -->
+    <button
+        id="back-to-top-btn"
+        type="button"
+        aria-label="{{ __('portfolio.common.back_to_top') }}"
+        title="{{ __('portfolio.common.back_to_top') }}"
+        class="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full bg-white/95 dark:bg-zinc-950/95 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-lg backdrop-blur-xs flex items-center justify-center opacity-0 translate-y-3 pointer-events-none transition-all duration-200 hover:border-blue-600 dark:hover:border-sky-400 cursor-pointer"
+    >
+        <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="2" />
+            <circle
+                id="back-to-top-ring"
+                cx="20"
+                cy="20"
+                r="18"
+                fill="none"
+                stroke="#2563EB"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-dasharray="113.097"
+                stroke-dashoffset="113.097"
+            />
+        </svg>
+        <svg class="w-4 h-4 relative z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
+
     <!-- Global Command Palette (Ctrl+K / ⌘K) -->
     <x-command-palette :profile="$layoutProfile" />
 
     <!-- Scroll Reveal & Utility Script -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
             // Real-time Swiss Clock (Asia/Jakarta WIB)
             const clockEl = document.querySelector('#jakarta-swiss-clock [data-clock-time]');
             if (clockEl) {
@@ -208,29 +242,118 @@
                 setInterval(updateClock, 15000);
             }
 
-            // Point 1: Top Reading Scroll Progress Bar
+            // Top Reading Scroll Progress Bar + Back to Top Ring
             const progressBar = document.getElementById('scroll-progress-bar');
-            if (progressBar) {
+            const backToTopBtn = document.getElementById('back-to-top-btn');
+            const backToTopRing = document.getElementById('back-to-top-ring');
+            const ringCircumference = 113.097;
+
+            if (backToTopBtn) {
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+                });
+            }
+
+            if (progressBar || backToTopBtn) {
                 let ticking = false;
-                const updateProgressBar = () => {
+                const updateScrollIndicators = () => {
                     const scrollTop = window.scrollY || document.documentElement.scrollTop;
                     const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                    const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-                    progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
-                    progressBar.setAttribute('aria-valuenow', Math.round(progress));
+                    const rawRatio = scrollHeight > 0 ? Math.min(1, Math.max(0, scrollTop / scrollHeight)) : 0;
+                    const progress = rawRatio * 100;
+
+                    if (progressBar) {
+                        progressBar.style.width = `${progress}%`;
+                        progressBar.setAttribute('aria-valuenow', Math.round(progress));
+                    }
+
+                    if (backToTopBtn) {
+                        const showBtn = scrollTop > 420;
+                        backToTopBtn.classList.toggle('opacity-0', !showBtn);
+                        backToTopBtn.classList.toggle('translate-y-3', !showBtn);
+                        backToTopBtn.classList.toggle('pointer-events-none', !showBtn);
+                        if (backToTopRing) {
+                            backToTopRing.style.strokeDashoffset = String(ringCircumference * (1 - rawRatio));
+                        }
+                    }
+
                     ticking = false;
                 };
 
                 window.addEventListener('scroll', () => {
                     if (!ticking) {
-                        window.requestAnimationFrame(updateProgressBar);
+                        window.requestAnimationFrame(updateScrollIndicators);
                         ticking = true;
                     }
                 }, { passive: true });
-                updateProgressBar();
+                updateScrollIndicators();
             }
 
-            // Point 2: Staggered Wave & Scroll Reveal Observer
+            // Subtle Cursor Spotlight on Bento & Project Cards (fine pointers only)
+            if (!prefersReducedMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+                document.querySelectorAll('.swiss-spotlight').forEach(card => {
+                    card.addEventListener('pointermove', (event) => {
+                        const rect = card.getBoundingClientRect();
+                        card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+                        card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+                    }, { passive: true });
+                });
+            }
+
+            // Metrics Strip Count-Up Animation
+            const formatMetricValue = (val, decimals, pad, suffix) => {
+                if (decimals > 0) {
+                    return val.toFixed(decimals) + suffix;
+                }
+                const intStr = String(Math.round(val));
+                return (pad > 0 ? intStr.padStart(pad, '0') : intStr) + suffix;
+            };
+
+            const countElements = document.querySelectorAll('[data-count-target]');
+            if (countElements.length > 0) {
+                if (prefersReducedMotion) {
+                    countElements.forEach(el => {
+                        el.textContent = formatMetricValue(
+                            parseFloat(el.dataset.countTarget || '0'),
+                            parseInt(el.dataset.countDecimals || '0', 10),
+                            parseInt(el.dataset.countPad || '0', 10),
+                            el.dataset.countSuffix || ''
+                        );
+                    });
+                } else {
+                    const countObserver = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (!entry.isIntersecting) return;
+                            const el = entry.target;
+                            const target = parseFloat(el.dataset.countTarget || '0');
+                            const decimals = parseInt(el.dataset.countDecimals || '0', 10);
+                            const pad = parseInt(el.dataset.countPad || '0', 10);
+                            const suffix = el.dataset.countSuffix || '';
+                            const duration = 700;
+                            const start = performance.now();
+
+                            const step = (now) => {
+                                const elapsed = now - start;
+                                const progress = Math.min(1, elapsed / duration);
+                                const eased = 1 - Math.pow(1 - progress, 3);
+                                el.textContent = formatMetricValue(target * eased, decimals, pad, suffix);
+                                if (progress < 1) {
+                                    window.requestAnimationFrame(step);
+                                } else {
+                                    el.textContent = formatMetricValue(target, decimals, pad, suffix);
+                                }
+                            };
+
+                            window.requestAnimationFrame(step);
+                            countObserver.unobserve(el);
+                        });
+                    }, { threshold: 0.4 });
+
+                    countElements.forEach(el => countObserver.observe(el));
+                }
+            }
+
+            // Staggered Wave & Scroll Reveal Observer
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {

@@ -74,6 +74,18 @@
                 </a>
             </div>
 
+            <!-- Mobile Command Palette Trigger -->
+            <button
+                type="button"
+                onclick="document.getElementById('mobile-menu')?.classList.add('hidden'); window.dispatchEvent(new CustomEvent('open-command-palette'))"
+                aria-label="{{ __('portfolio.cmd.trigger_label') }}"
+                class="sm:hidden p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-950 dark:hover:text-white transition-colors"
+            >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+                </svg>
+            </button>
+
             <!-- Theme Switcher Button -->
             <button onclick="toggleTheme()" type="button" aria-label="{{ __('portfolio.common.switch_theme') }}" class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors cursor-pointer">
                 <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -115,6 +127,14 @@
         <a href="{{ route('home') }}#contact" data-target="contact" class="{{ $activeNav === 'contact' ? $mobileActiveClasses : $mobileInactiveClasses }}">
             {{ __('portfolio.nav.contact') }}
         </a>
+        <button
+            type="button"
+            onclick="document.getElementById('mobile-menu')?.classList.add('hidden'); window.dispatchEvent(new CustomEvent('open-command-palette'))"
+            class="mt-1 px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-200 text-xs font-mono font-medium flex items-center justify-between"
+        >
+            <span>{{ __('portfolio.cmd.trigger_label') }}</span>
+            <span class="text-blue-600 dark:text-sky-400 font-semibold">⌘K</span>
+        </button>
     </div>
 </div>
 

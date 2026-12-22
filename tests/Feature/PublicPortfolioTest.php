@@ -331,6 +331,25 @@ class PublicPortfolioTest extends TestCase
         $response->assertDontSee('<script>alert', false);
     }
 
+    public function test_homepage_renders_valid_json_ld_favicon_marquee_and_micro_interactions(): void
+    {
+        $this->assertFileExists(public_path('favicon.svg'));
+        $this->assertGreaterThan(0, filesize(public_path('favicon.svg')));
+
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('"@context": "https://schema.org"', false);
+        $response->assertDontSee('__contextArgs', false);
+        $response->assertDontSee('<?php', false);
+        $response->assertSee('favicon.svg', false);
+        $response->assertSee('back-to-top-btn', false);
+        $response->assertSee('swiss-marquee', false);
+        $response->assertSee('swiss-spotlight', false);
+        $response->assertSee('data-count-target', false);
+        $response->assertSee('submitting = true', false);
+    }
+
     public function test_homepage_renders_published_articles(): void
     {
         $response = $this->get('/');

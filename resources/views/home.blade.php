@@ -7,7 +7,12 @@
         <div class="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-zinc-200 dark:divide-zinc-800">
             <div class="px-5 py-6 sm:px-7 sm:py-7 flex flex-col gap-1">
                 <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 font-semibold">01 // Shipped</span>
-                <span class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 font-mono">
+                <span
+                    class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 font-mono"
+                    data-count-target="{{ $projects->count() }}"
+                    data-count-pad="2"
+                    data-count-suffix="+"
+                >
                     {{ str_pad((string) $projects->count(), 2, '0', STR_PAD_LEFT) }}+
                 </span>
                 <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
@@ -17,7 +22,11 @@
 
             <div class="px-5 py-6 sm:px-7 sm:py-7 flex flex-col gap-1">
                 <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 font-semibold">02 // Verified</span>
-                <span class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 font-mono">
+                <span
+                    class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 font-mono"
+                    data-count-target="{{ $trainings->count() }}"
+                    data-count-pad="2"
+                >
                     {{ str_pad((string) $trainings->count(), 2, '0', STR_PAD_LEFT) }}
                 </span>
                 <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
@@ -28,7 +37,7 @@
             <div class="px-5 py-6 sm:px-7 sm:py-7 flex flex-col gap-1">
                 <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 font-semibold">03 // Academic</span>
                 <span class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 font-mono">
-                    3.71<span class="text-sm font-medium text-zinc-400 dark:text-zinc-500"> / 4.00</span>
+                    <span data-count-target="3.71" data-count-decimals="2">3.71</span><span class="text-sm font-medium text-zinc-400 dark:text-zinc-500"> / 4.00</span>
                 </span>
                 <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
                     {{ __('portfolio.metrics.gpa_label') }}
@@ -46,6 +55,36 @@
             </div>
         </div>
     </section>
+
+    <!-- Horizontal Tech Stack Marquee -->
+    @php
+        $marqueeItems = [
+            'PHP 8.3',
+            'LARAVEL 13',
+            'POSTGRESQL',
+            'MYSQL',
+            'RESTFUL API',
+            'NEXT.JS 15',
+            'TYPESCRIPT',
+            'TAILWIND CSS',
+            'ALPINE.JS',
+            'NGINX & LINUX',
+            'CCNA NETWORKING',
+            'PHPUNIT',
+        ];
+    @endphp
+    <div class="swiss-marquee border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#09090B] py-3.5" aria-label="Core Technology Stack">
+        <div class="swiss-marquee-track font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+            @for($loopCopy = 0; $loopCopy < 2; $loopCopy++)
+                <div class="flex items-center shrink-0" @if($loopCopy === 1) aria-hidden="true" @endif>
+                    @foreach($marqueeItems as $item)
+                        <span class="px-5 whitespace-nowrap font-medium hover:text-zinc-950 dark:hover:text-white transition-colors">{{ $item }}</span>
+                        <span class="w-1 h-1 rounded-full bg-blue-600 dark:bg-sky-400 shrink-0"></span>
+                    @endforeach
+                </div>
+            @endfor
+        </div>
+    </div>
 
     <!-- About & Engineering Matrix + Background Wrapper -->
     <div id="about" class="scroll-mt-24">
@@ -101,7 +140,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 reveal-stagger-group">
                 @foreach($bentoConfigs as $key => $config)
-                    <div class="{{ $config['span'] }} stagger-item rounded-2xl bg-white dark:bg-[#09090B] border border-zinc-200 dark:border-zinc-800 p-6 sm:p-7 hover:border-zinc-950 dark:hover:border-zinc-500 transition-colors duration-200 flex flex-col justify-between group">
+                    <div class="{{ $config['span'] }} stagger-item swiss-spotlight rounded-2xl bg-white dark:bg-[#09090B] border border-zinc-200 dark:border-zinc-800 p-6 sm:p-7 hover:border-zinc-950 dark:hover:border-zinc-500 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between group">
                         <div>
                             <!-- Card Header -->
                             <div class="flex items-start justify-between gap-4 pb-4 border-b border-zinc-100 dark:border-zinc-800/80">
@@ -267,7 +306,7 @@
                     @if($isSpotlight)
                         :class="activeCategory === 'all' ? 'md:col-span-2 lg:col-span-3' : ''"
                     @endif
-                    class="group stagger-item rounded-2xl bg-white dark:bg-[#09090B] border border-zinc-200 dark:border-zinc-800 hover:border-zinc-950 dark:hover:border-zinc-500 transition-all duration-200 flex flex-col justify-between overflow-hidden">
+                    class="group stagger-item swiss-spotlight rounded-2xl bg-white dark:bg-[#09090B] border border-zinc-200 dark:border-zinc-800 hover:border-zinc-950 dark:hover:border-zinc-500 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden">
                     
                     <!-- Minimalist Window Header Bar -->
                     <div class="px-4 py-2.5 bg-zinc-50 dark:bg-zinc-900/80 border-b border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between text-[10px] font-mono text-zinc-400 dark:text-zinc-500">
@@ -328,7 +367,7 @@
 
                                 <!-- Title -->
                                 <h3 class="text-base {{ $isSpotlight ? 'sm:text-xl' : 'sm:text-lg' }} font-bold text-zinc-950 dark:text-zinc-50 tracking-tight leading-snug">
-                                    <a href="{{ route('projects.show', $project->slug) }}" class="hover:underline underline-offset-4">
+                                    <a href="{{ route('projects.show', $project->slug) }}" class="swiss-link-underline">
                                         {{ $project->title }}
                                     </a>
                                 </h3>
@@ -349,7 +388,7 @@
                             <!-- Direct Action Links Bar -->
                             <div class="px-5 sm:px-6 {{ $isSpotlight ? 'lg:px-7' : '' }} py-3.5 bg-zinc-50/70 dark:bg-zinc-900/40 border-t border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold">
                                 <a href="{{ route('projects.show', $project->slug) }}" class="inline-flex items-center gap-1.5 text-zinc-950 dark:text-zinc-50 hover:text-blue-600 dark:hover:text-sky-400 transition-colors group/link">
-                                    <span>{{ __('portfolio.projects.view_case_study') }}</span>
+                                    <span class="swiss-link-underline">{{ __('portfolio.projects.view_case_study') }}</span>
                                     <svg class="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                                     </svg>
@@ -583,7 +622,7 @@
                         </div>
 
                         <h3 class="text-base font-bold text-zinc-950 dark:text-zinc-50 tracking-tight leading-snug">
-                            <a href="{{ route('posts.show', $post->slug) }}" class="hover:underline underline-offset-4 focus:outline-hidden">
+                            <a href="{{ route('posts.show', $post->slug) }}" class="swiss-link-underline focus:outline-hidden">
                                 {{ $post->title }}
                             </a>
                         </h3>
@@ -597,9 +636,9 @@
 
                     <div class="mt-5 pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
                         <span>{{ $post->reading_time }}</span>
-                        <a href="{{ route('posts.show', $post->slug) }}" class="inline-flex items-center gap-1 text-zinc-950 dark:text-zinc-50 font-semibold group-hover:translate-x-0.5 transition-transform">
-                            <span>Baca Catatan</span>
-                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <a href="{{ route('posts.show', $post->slug) }}" class="inline-flex items-center gap-1 text-zinc-950 dark:text-zinc-50 hover:text-blue-600 dark:hover:text-sky-400 font-semibold transition-colors group/link">
+                            <span class="swiss-link-underline">Baca Catatan</span>
+                            <svg class="w-3 h-3 transition-transform group-hover/link:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
                         </a>
@@ -782,7 +821,7 @@
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('contact.store') }}" class="space-y-4">
+                <form method="POST" action="{{ route('contact.store') }}" class="space-y-4" x-data="{ submitting: false }" @submit="if (submitting) { $event.preventDefault(); return; } submitting = true">
                     @csrf
 
                     <!-- Honeypot anti-spam -->
@@ -864,9 +903,16 @@
                     <div class="pt-2">
                         <button 
                             type="submit" 
-                            class="w-full sm:w-auto px-6 py-3 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-50 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-semibold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer">
-                            <span>{{ __('portfolio.contact.submit_button') }}</span>
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            :disabled="submitting"
+                            :class="submitting ? 'opacity-75 cursor-wait' : 'cursor-pointer'"
+                            class="w-full sm:w-auto px-6 py-3 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-50 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-semibold text-xs transition-colors flex items-center justify-center gap-2">
+                            <svg x-show="submitting" style="display: none;" class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+                            </svg>
+                            <span x-show="!submitting">{{ __('portfolio.contact.submit_button') }}</span>
+                            <span x-show="submitting" style="display: none;">{{ __('portfolio.contact.submitting_button') }}</span>
+                            <svg x-show="!submitting" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                             </svg>
                         </button>
