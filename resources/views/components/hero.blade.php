@@ -59,12 +59,12 @@
                     </svg>
                 </a>
 
-                <!-- Download CV Button -->
-                <a href="{{ route('cv.download') }}" target="_blank" class="inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/80 text-blue-700 dark:text-blue-300 font-medium text-xs sm:text-sm hover:bg-blue-100/80 dark:hover:bg-blue-900/60 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 shadow-xs group" title="Download Resume / CV (PDF)">
-                    <svg class="w-4 h-4 text-blue-600 dark:text-sky-400 group-hover:translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                <!-- View Interactive CV & Download PDF -->
+                <a href="{{ route('cv.view') }}" class="inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/80 text-blue-700 dark:text-blue-300 font-medium text-xs sm:text-sm hover:bg-blue-100/80 dark:hover:bg-blue-900/60 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 shadow-xs group" title="Lihat &amp; Unduh CV">
+                    <svg class="w-4 h-4 text-blue-600 dark:text-sky-400 group-hover:scale-105 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
-                    <span>{{ __('portfolio.hero.download_cv') }}</span>
+                    <span>{{ __('portfolio.cv.view_cv') }}</span>
                 </a>
             </div>
         </div>

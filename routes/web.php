@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\SkillController;
 use App\Http\Controllers\Admin\TechnologyController;
 use App\Http\Controllers\Admin\TrainingController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\CvController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProjectController;
@@ -40,7 +41,9 @@ Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('contact.store');
 
-// CV / Resume Download Route
+// Interactive CV Preview & Download Routes
+Route::get('/cv/view', [CvController::class, 'show'])->name('cv.view');
+
 Route::get('/cv', function (): RedirectResponse|StreamedResponse {
     $profile = ProfileSetting::current();
 

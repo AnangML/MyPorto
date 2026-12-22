@@ -31,8 +31,8 @@ class PublicPortfolioTest extends TestCase
         $response->assertSee('Available for new projects');
         $response->assertSee('View My Work');
         $response->assertSee('Let\'s Talk');
-        $response->assertSee(route('cv.download'));
-        $response->assertSee('Download CV');
+        $response->assertSee(route('cv.view'));
+        $response->assertSee('View CV');
     }
 
     public function test_homepage_hero_renders_dynamic_headline_from_profile_settings(): void
@@ -248,6 +248,27 @@ class PublicPortfolioTest extends TestCase
 
         $response->assertRedirect(route('home'));
         $response->assertSessionHas('info');
+    }
+
+    public function test_interactive_cv_view_page_renders_synchronized_cms_data(): void
+    {
+        $profile = ProfileSetting::firstOrFail();
+
+        $response = $this->get(route('cv.view'));
+
+        $response->assertStatus(200);
+        $response->assertSee($profile->display_name);
+        $response->assertSee('Curriculum Vitae');
+        $response->assertSee('Centralized Certificate Management System');
+        $response->assertSee('Laravel Framework');
+    }
+
+    public function test_homepage_contains_link_to_interactive_cv_view(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee(route('cv.view'), false);
     }
 
     public function test_homepage_renders_published_articles(): void
