@@ -137,9 +137,16 @@
             $layoutProfile = \App\Models\ProfileSetting::current();
         @endphp
         <footer class="mt-20 border-t border-zinc-200 dark:border-zinc-800 py-8 text-xs text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                <span class="w-1.5 h-1.5 bg-zinc-950 dark:bg-zinc-50"></span>
-                <span>{{ $layoutProfile?->display_name ?? 'Anang Muhamad Lutfi' }} &copy; {{ date('Y') }}. {{ __('portfolio.common.all_rights_reserved') }}</span>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1.5 font-mono text-[11px]">
+                <span class="inline-flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-blue-600 dark:bg-sky-400"></span>
+                    <span>{{ $layoutProfile?->display_name ?? 'Anang Muhamad Lutfi' }} &copy; {{ date('Y') }}. {{ __('portfolio.common.all_rights_reserved') }}</span>
+                </span>
+                <span class="hidden sm:inline text-zinc-300 dark:text-zinc-700">|</span>
+                <span id="jakarta-swiss-clock" class="inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span>JAKARTA &middot; <span data-clock-time>--:--</span> WIB</span>
+                </span>
             </div>
             
             <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-6 font-medium">
@@ -176,9 +183,31 @@
         </footer>
     </div>
 
+    <!-- Global Command Palette (Ctrl+K / ⌘K) -->
+    <x-command-palette :profile="$layoutProfile" />
+
     <!-- Scroll Reveal & Utility Script -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Real-time Swiss Clock (Asia/Jakarta WIB)
+            const clockEl = document.querySelector('#jakarta-swiss-clock [data-clock-time]');
+            if (clockEl) {
+                const updateClock = () => {
+                    try {
+                        clockEl.textContent = new Intl.DateTimeFormat('en-GB', {
+                            timeZone: 'Asia/Jakarta',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: false,
+                        }).format(new Date());
+                    } catch (e) {
+                        clockEl.textContent = '--:--';
+                    }
+                };
+                updateClock();
+                setInterval(updateClock, 15000);
+            }
+
             // Point 1: Top Reading Scroll Progress Bar
             const progressBar = document.getElementById('scroll-progress-bar');
             if (progressBar) {

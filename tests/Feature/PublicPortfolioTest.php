@@ -271,6 +271,66 @@ class PublicPortfolioTest extends TestCase
         $response->assertSee(route('cv.view'), false);
     }
 
+    public function test_homepage_renders_metrics_strip_command_palette_copy_email_and_clock(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('Portfolio Metrics', false);
+        $response->assertSee('3.71', false);
+        $response->assertSee('open-command-palette', false);
+        $response->assertSee('jakarta-swiss-clock', false);
+        $response->assertSee('copyEmail()', false);
+        $response->assertSee('Show All (', false);
+    }
+
+    public function test_project_detail_renders_safe_markdown_and_strips_raw_html(): void
+    {
+        $project = Project::create([
+            'slug' => 'markdown-test-project',
+            'title_id' => 'Proyek Uji Markdown',
+            'title_en' => 'Markdown Test Project',
+            'summary_id' => 'Ringkasan proyek markdown.',
+            'summary_en' => 'Markdown project summary.',
+            'description_id' => "### Arsitektur\n\nIni **tebal** dan `kode`.\n\n<script>alert('xss')</script>",
+            'description_en' => "### Architecture\n\nThis is **bold** and `code`.\n\n<script>alert('xss')</script>",
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+
+        $response = $this->get(route('projects.show', $project->slug));
+
+        $response->assertStatus(200);
+        $response->assertSee('editorial-markdown', false);
+        $response->assertSee('<h3>Architecture</h3>', false);
+        $response->assertSee('<strong>bold</strong>', false);
+        $response->assertSee('<code>code</code>', false);
+        $response->assertDontSee('<script>alert', false);
+    }
+
+    public function test_blog_post_renders_safe_markdown_and_strips_raw_html(): void
+    {
+        $post = Post::create([
+            'title_id' => 'Artikel Uji Markdown',
+            'title_en' => 'Markdown Test Article',
+            'slug' => 'markdown-test-article',
+            'excerpt_id' => 'Ringkasan artikel.',
+            'excerpt_en' => 'Article summary.',
+            'content_id' => "### Catatan\n\nContoh **penting**.\n\n<script>alert('xss')</script>",
+            'content_en' => "### Notes\n\nAn **important** example.\n\n<script>alert('xss')</script>",
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+
+        $response = $this->get(route('posts.show', $post->slug));
+
+        $response->assertStatus(200);
+        $response->assertSee('editorial-markdown', false);
+        $response->assertSee('<h3>Notes</h3>', false);
+        $response->assertSee('<strong>important</strong>', false);
+        $response->assertDontSee('<script>alert', false);
+    }
+
     public function test_homepage_renders_published_articles(): void
     {
         $response = $this->get('/');

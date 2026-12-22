@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class Project extends Model
 {
@@ -73,6 +74,17 @@ class Project extends Model
         $locale = App::getLocale();
 
         return $this->{"description_{$locale}"} ?? $this->description_en ?? $this->description_id ?? '';
+    }
+
+    /**
+     * Render sanitized HTML from the localized Markdown project description.
+     */
+    public function getDescriptionHtmlAttribute(): string
+    {
+        return Str::markdown($this->description, [
+            'html_input' => 'strip',
+            'allow_unsafe_links' => false,
+        ]);
     }
 
     public function getRoleAttribute(): ?string

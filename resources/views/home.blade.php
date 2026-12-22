@@ -2,13 +2,58 @@
     <!-- Hero Section -->
     <x-hero :profile="$profile" />
 
+    <!-- Architectural Metrics Strip (Social Proof Bar) -->
+    <section aria-label="Portfolio Metrics" class="border-y border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/30 reveal-on-scroll">
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-zinc-200 dark:divide-zinc-800">
+            <div class="px-5 py-6 sm:px-7 sm:py-7 flex flex-col gap-1">
+                <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 font-semibold">01 // Shipped</span>
+                <span class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 font-mono">
+                    {{ str_pad((string) $projects->count(), 2, '0', STR_PAD_LEFT) }}+
+                </span>
+                <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
+                    {{ __('portfolio.metrics.projects_shipped') }}
+                </span>
+            </div>
+
+            <div class="px-5 py-6 sm:px-7 sm:py-7 flex flex-col gap-1">
+                <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 font-semibold">02 // Verified</span>
+                <span class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 font-mono">
+                    {{ str_pad((string) $trainings->count(), 2, '0', STR_PAD_LEFT) }}
+                </span>
+                <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
+                    {{ __('portfolio.metrics.verified_credentials') }}
+                </span>
+            </div>
+
+            <div class="px-5 py-6 sm:px-7 sm:py-7 flex flex-col gap-1">
+                <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 font-semibold">03 // Academic</span>
+                <span class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 font-mono">
+                    3.71<span class="text-sm font-medium text-zinc-400 dark:text-zinc-500"> / 4.00</span>
+                </span>
+                <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
+                    {{ __('portfolio.metrics.gpa_label') }}
+                </span>
+            </div>
+
+            <div class="px-5 py-6 sm:px-7 sm:py-7 flex flex-col gap-1">
+                <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 font-semibold">04 // Focus</span>
+                <span class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 font-mono leading-tight">
+                    Laravel · PG
+                </span>
+                <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
+                    {{ __('portfolio.metrics.core_focus') }}
+                </span>
+            </div>
+        </div>
+    </section>
+
     <!-- About & Engineering Matrix + Background Wrapper -->
     <div id="about" class="scroll-mt-24">
         <!-- Skills & Technology Matrix (Swiss Architectural Bento Grid) -->
-        <section class="py-16 sm:py-20 border-t border-zinc-200 dark:border-zinc-800 reveal-on-scroll">
+        <section class="py-16 sm:py-20 reveal-on-scroll">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                 <div class="max-w-2xl">
-                    <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 font-semibold">01 // Technical Matrix</span>
+                    <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 font-semibold"><span class="text-blue-600 dark:text-sky-400">01</span> // Technical Matrix</span>
                     <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-zinc-950 dark:text-zinc-50 mt-1.5">
                         Skills &amp; Engineering Stack
                     </h2>
@@ -125,7 +170,7 @@
         <section class="py-16 border-t border-zinc-200 dark:border-zinc-800 reveal-on-scroll">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
                 <div class="lg:col-span-4">
-                    <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 font-semibold">02 // Background</span>
+                    <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 font-semibold"><span class="text-blue-600 dark:text-sky-400">02</span> // Background</span>
                     <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-zinc-950 dark:text-zinc-50 mt-1.5">
                         Experience &amp; Education
                     </h2>
@@ -176,7 +221,7 @@
     <section id="work" class="scroll-mt-24 py-16 sm:py-20 border-t border-zinc-200 dark:border-zinc-800 reveal-on-scroll" x-data="{ activeCategory: 'all' }">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-                <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 font-semibold">03 // Featured Work</span>
+                <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 font-semibold"><span class="text-blue-600 dark:text-sky-400">03</span> // Featured Work</span>
                 <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-zinc-950 dark:text-zinc-50 mt-1.5">
                     Projects &amp; Case Studies
                 </h2>
@@ -207,37 +252,47 @@
             </div>
         </div>
 
-        <!-- Project Cards Grid -->
+        <!-- Project Cards Grid (Spotlight + Balanced 3-Column Row) -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-stagger-group">
             @forelse($projects as $project)
                 @php
                     $catSlugs = $project->categories->pluck('slug')->toArray();
+                    $isSpotlight = $loop->first && $projects->count() >= 4;
                 @endphp
                 <div 
                     x-show="activeCategory === 'all' || {{ json_encode($catSlugs) }}.includes(activeCategory)"
                     x-transition:enter="transition ease-out duration-200"
                     x-transition:enter-start="opacity-0 scale-95"
                     x-transition:enter-end="opacity-100 scale-100"
+                    @if($isSpotlight)
+                        :class="activeCategory === 'all' ? 'md:col-span-2 lg:col-span-3' : ''"
+                    @endif
                     class="group stagger-item rounded-2xl bg-white dark:bg-[#09090B] border border-zinc-200 dark:border-zinc-800 hover:border-zinc-950 dark:hover:border-zinc-500 transition-all duration-200 flex flex-col justify-between overflow-hidden">
                     
-                    <div>
-                        <!-- Minimalist Window Header Bar -->
-                        <div class="px-4 py-2.5 bg-zinc-50 dark:bg-zinc-900/80 border-b border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between text-[10px] font-mono text-zinc-400 dark:text-zinc-500">
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
-                                <span class="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
-                                <span class="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
-                            </div>
-                            <span class="uppercase tracking-widest">{{ $project->is_featured ? 'FEATURED' : 'CASE STUDY' }}</span>
+                    <!-- Minimalist Window Header Bar -->
+                    <div class="px-4 py-2.5 bg-zinc-50 dark:bg-zinc-900/80 border-b border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between text-[10px] font-mono text-zinc-400 dark:text-zinc-500">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                            <span class="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                            <span class="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
                         </div>
+                        <span class="uppercase tracking-widest {{ $isSpotlight ? 'text-blue-600 dark:text-sky-400 font-semibold' : '' }}">
+                            {{ $isSpotlight ? __('portfolio.projects.spotlight') : ($project->is_featured ? 'FEATURED' : 'CASE STUDY') }}
+                        </span>
+                    </div>
 
+                    <div @if($isSpotlight) :class="activeCategory === 'all' ? 'lg:grid lg:grid-cols-12 flex-1' : 'flex-1 flex flex-col justify-between'" @else class="flex-1 flex flex-col justify-between" @endif>
                         <!-- Visual Window Anchor / Thumbnail -->
-                        <a href="{{ route('projects.show', $project->slug) }}" class="block aspect-video bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200/80 dark:border-zinc-800 overflow-hidden relative flex items-center justify-center p-5 group/thumb">
+                        <a
+                            href="{{ route('projects.show', $project->slug) }}"
+                            @if($isSpotlight) :class="activeCategory === 'all' ? 'lg:col-span-7 lg:border-b-0 lg:border-r lg:min-h-[300px]' : ''" @endif
+                            class="block aspect-video bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200/80 dark:border-zinc-800 overflow-hidden relative flex items-center justify-center p-5 group/thumb"
+                        >
                             @if($project->cover_image_url)
                                 <img 
                                     src="{{ $project->cover_image_url }}" 
                                     alt="{{ $project->title }}" 
-                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                                     loading="lazy"
                                 />
                             @else
@@ -252,60 +307,70 @@
                             @endif
                         </a>
 
-                        <!-- Content Area -->
-                        <div class="p-5 sm:p-6">
-                            <!-- Category & Stack Chips -->
-                            <div class="flex flex-wrap items-center gap-1.5 mb-3">
-                                @foreach($project->categories as $category)
-                                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 font-semibold">
-                                        {{ $category->name }}
-                                    </span>
-                                @endforeach
+                        <!-- Content + Footer Column -->
+                        <div @if($isSpotlight) :class="activeCategory === 'all' ? 'lg:col-span-5' : ''" @endif class="flex flex-col justify-between flex-1">
+                            <!-- Content Area -->
+                            <div class="p-5 sm:p-6 {{ $isSpotlight ? 'lg:p-7' : '' }}">
+                                <!-- Category & Stack Chips -->
+                                <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                                    @foreach($project->categories as $category)
+                                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 font-semibold">
+                                            {{ $category->name }}
+                                        </span>
+                                    @endforeach
 
-                                @foreach($project->technologies->take(3) as $tech)
-                                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200/80 dark:border-zinc-800">
-                                        {{ $tech->name }}
-                                    </span>
-                                @endforeach
+                                    @foreach($project->technologies->take(3) as $tech)
+                                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200/80 dark:border-zinc-800">
+                                            {{ $tech->name }}
+                                        </span>
+                                    @endforeach
+                                </div>
+
+                                <!-- Title -->
+                                <h3 class="text-base {{ $isSpotlight ? 'sm:text-xl' : 'sm:text-lg' }} font-bold text-zinc-950 dark:text-zinc-50 tracking-tight leading-snug">
+                                    <a href="{{ route('projects.show', $project->slug) }}" class="hover:underline underline-offset-4">
+                                        {{ $project->title }}
+                                    </a>
+                                </h3>
+
+                                <!-- Role (subtle accent on spotlight) -->
+                                @if($isSpotlight && $project->role)
+                                    <p class="text-[11px] font-mono text-blue-600 dark:text-sky-400 font-medium mt-1.5">
+                                        {{ $project->role }}
+                                    </p>
+                                @endif
+
+                                <!-- Summary -->
+                                <p class="text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400 mt-2.5 {{ $isSpotlight ? 'line-clamp-4' : 'line-clamp-3' }} leading-relaxed">
+                                    {{ $project->summary }}
+                                </p>
                             </div>
 
-                            <!-- Title -->
-                            <h3 class="text-base sm:text-lg font-bold text-zinc-950 dark:text-zinc-50 tracking-tight leading-snug">
-                                <a href="{{ route('projects.show', $project->slug) }}" class="hover:underline underline-offset-4">
-                                    {{ $project->title }}
-                                </a>
-                            </h3>
-
-                            <!-- Summary -->
-                            <p class="text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400 mt-2 line-clamp-3 leading-relaxed">
-                                {{ $project->summary }}
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Direct Action Links Bar -->
-                    <div class="px-5 sm:px-6 py-3.5 bg-zinc-50/70 dark:bg-zinc-900/40 border-t border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold">
-                        <a href="{{ route('projects.show', $project->slug) }}" class="inline-flex items-center gap-1.5 text-zinc-950 dark:text-zinc-50 hover:underline underline-offset-4 transition-all group/link">
-                            <span>{{ __('portfolio.projects.view_case_study') }}</span>
-                            <svg class="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                            </svg>
-                        </a>
-
-                        <div class="flex items-center gap-2">
-                            @if($project->repository_url)
-                                <a href="{{ $project->repository_url }}" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors" title="Source Code">
-                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                                </a>
-                            @endif
-
-                            @if($project->project_url)
-                                <a href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors" title="Live Demo">
-                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            <!-- Direct Action Links Bar -->
+                            <div class="px-5 sm:px-6 {{ $isSpotlight ? 'lg:px-7' : '' }} py-3.5 bg-zinc-50/70 dark:bg-zinc-900/40 border-t border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold">
+                                <a href="{{ route('projects.show', $project->slug) }}" class="inline-flex items-center gap-1.5 text-zinc-950 dark:text-zinc-50 hover:text-blue-600 dark:hover:text-sky-400 transition-colors group/link">
+                                    <span>{{ __('portfolio.projects.view_case_study') }}</span>
+                                    <svg class="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                                     </svg>
                                 </a>
-                            @endif
+
+                                <div class="flex items-center gap-2">
+                                    @if($project->repository_url)
+                                        <a href="{{ $project->repository_url }}" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors" title="Source Code">
+                                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                                        </a>
+                                    @endif
+
+                                    @if($project->project_url)
+                                        <a href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors" title="Live Demo">
+                                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                            </svg>
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -318,11 +383,11 @@
     </section>
 
     <!-- Verified Credentials, Trainings & Certifications Section -->
-    <section id="credentials" class="scroll-mt-24 py-16 sm:py-20 border-t border-zinc-200 dark:border-zinc-800 reveal-on-scroll" x-data="{ activeType: 'all' }">
+    <section id="credentials" class="scroll-mt-24 py-16 sm:py-20 border-t border-zinc-200 dark:border-zinc-800 reveal-on-scroll" x-data="{ activeType: 'all', showAll: false }">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
                 <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 font-semibold mb-1.5">
-                    <span>04 // {{ __('portfolio.credentials.badge') }}</span>
+                    <span><span class="text-blue-600 dark:text-sky-400">04</span> // {{ __('portfolio.credentials.badge') }}</span>
                 </div>
                 <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-zinc-950 dark:text-zinc-50">
                     {{ __('portfolio.credentials.title') }}
@@ -363,7 +428,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal-stagger-group">
             @forelse($trainings as $training)
                 <div 
-                    x-show="activeType === 'all' || activeType === '{{ $training->type }}'"
+                    x-show="(activeType === 'all' && (showAll || {{ $loop->index }} < 6)) || activeType === '{{ $training->type }}'"
                     x-transition:enter="transition ease-out duration-200"
                     x-transition:enter-start="opacity-0 scale-95"
                     x-transition:enter-end="opacity-100 scale-100"
@@ -461,13 +526,29 @@
                 </div>
             @endforelse
         </div>
+
+        @if($trainings->count() > 6)
+            <div x-show="activeType === 'all'" class="mt-8 flex justify-center">
+                <button
+                    type="button"
+                    @click="showAll = !showAll"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#09090B] hover:border-zinc-950 dark:hover:border-zinc-400 text-zinc-900 dark:text-zinc-100 text-xs font-semibold font-mono transition-colors cursor-pointer"
+                >
+                    <span x-show="!showAll">{{ __('portfolio.credentials.show_all', ['count' => $trainings->count()]) }}</span>
+                    <span x-show="showAll" style="display: none;">{{ __('portfolio.credentials.show_less') }}</span>
+                    <svg class="w-3.5 h-3.5 transition-transform duration-200" :class="showAll ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+            </div>
+        @endif
     </section>
 
     <!-- Engineering Notes & Blog Section -->
     <section id="blog" class="scroll-mt-24 py-16 border-t border-zinc-200 dark:border-zinc-800 reveal-on-scroll">
         <div class="flex items-end justify-between mb-8">
             <div>
-                <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 font-semibold">05 // Articles &amp; Writing</span>
+                <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 font-semibold"><span class="text-blue-600 dark:text-sky-400">05</span> // Articles &amp; Writing</span>
                 <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-zinc-950 dark:text-zinc-50 mt-1.5">
                     Engineering Notes
                 </h2>
@@ -540,7 +621,7 @@
             <div class="lg:col-span-5 flex flex-col gap-6">
                 <div>
                     <div class="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 font-semibold mb-2">
-                        06 // {{ __('portfolio.contact.badge') }}
+                        <span class="text-blue-600 dark:text-sky-400">06</span> // {{ __('portfolio.contact.badge') }}
                     </div>
 
                     <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-zinc-950 dark:text-zinc-50 leading-tight">
@@ -554,16 +635,60 @@
 
                 <!-- Direct Links Card -->
                 <div class="p-6 rounded-2xl bg-zinc-50/70 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 space-y-4 text-xs">
-                    <div class="flex items-center gap-3 text-zinc-700 dark:text-zinc-300">
-                        <div class="w-8 h-8 rounded-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 flex items-center justify-center shrink-0">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    @php
+                        $publicEmail = $profile?->email_public ?? 'anang.developer@example.com';
+                    @endphp
+                    <div
+                        x-data="{
+                            copied: false,
+                            copyEmail() {
+                                const email = @js($publicEmail);
+                                if (navigator.clipboard && navigator.clipboard.writeText) {
+                                    navigator.clipboard.writeText(email).catch(() => {});
+                                } else {
+                                    const ta = document.createElement('textarea');
+                                    ta.value = email;
+                                    ta.style.position = 'fixed';
+                                    ta.style.opacity = '0';
+                                    document.body.appendChild(ta);
+                                    ta.select();
+                                    document.execCommand('copy');
+                                    document.body.removeChild(ta);
+                                }
+                                this.copied = true;
+                                setTimeout(() => { this.copied = false; }, 2000);
+                            }
+                        }"
+                        class="flex items-center justify-between gap-3 text-zinc-700 dark:text-zinc-300"
+                    >
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-8 h-8 rounded-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-zinc-400 dark:text-zinc-500 block text-[10px] font-mono uppercase">Email</span>
+                                <span class="font-semibold text-zinc-950 dark:text-zinc-100 truncate block">{{ $publicEmail }}</span>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            @click="copyEmail()"
+                            :class="copied ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40' : 'border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 bg-white dark:bg-zinc-950 hover:border-zinc-950 dark:hover:border-zinc-400 hover:text-zinc-950 dark:hover:text-white'"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border font-mono text-[10px] font-semibold transition-colors shrink-0 cursor-pointer"
+                            aria-label="Copy Email Address"
+                        >
+                            <svg x-show="!copied" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                             </svg>
-                        </div>
-                        <div>
-                            <span class="text-zinc-400 dark:text-zinc-500 block text-[10px] font-mono uppercase">Email</span>
-                            <span class="font-semibold text-zinc-950 dark:text-zinc-100">{{ $profile?->email_public ?? 'anang.developer@example.com' }}</span>
-                        </div>
+                            <svg x-show="copied" style="display: none;" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span x-show="!copied">{{ __('portfolio.contact.copy_email') }}</span>
+                            <span x-show="copied" style="display: none;">{{ __('portfolio.contact.copied') }} ✓</span>
+                        </button>
                     </div>
 
                     @if(!empty($profile?->meta['whatsapp']))

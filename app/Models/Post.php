@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class Post extends Model
 {
@@ -54,6 +55,17 @@ class Post extends Model
         $locale = App::getLocale();
 
         return $this->{"content_{$locale}"} ?? $this->content_en ?? $this->content_id ?? '';
+    }
+
+    /**
+     * Render sanitized HTML from the localized Markdown article content.
+     */
+    public function getContentHtmlAttribute(): string
+    {
+        return Str::markdown($this->content, [
+            'html_input' => 'strip',
+            'allow_unsafe_links' => false,
+        ]);
     }
 
     /**

@@ -3,7 +3,7 @@
         
         <!-- Navigation Back Link -->
         <div class="mb-8">
-            <a href="{{ route('home') }}#blog" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors group">
+            <a href="{{ route('home') }}#blog" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-500 hover:text-blue-600 dark:text-zinc-400 dark:hover:text-sky-400 transition-colors group">
                 <svg class="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
@@ -50,8 +50,8 @@
         @endif
 
         <!-- Article Body Content -->
-        <div class="prose prose-zinc dark:prose-invert max-w-none text-zinc-700 dark:text-zinc-300 leading-relaxed text-sm sm:text-base space-y-6 pt-2 pb-12 border-b border-zinc-200 dark:border-zinc-800 whitespace-pre-line">
-            {{ $post->content }}
+        <div class="editorial-markdown pt-2 pb-12 border-b border-zinc-200 dark:border-zinc-800">
+            {!! $post->content_html !!}
         </div>
 
         <!-- Related Notes / Bottom Explore -->

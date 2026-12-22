@@ -19,7 +19,7 @@
         <!-- Architectural Brand Mark -->
         <a href="{{ route('home') }}#home" data-target="home" class="nav-anchor inline-flex items-center gap-2.5 group shrink-0" title="Anang Muhamad Lutfi">
             <span class="w-8 h-8 rounded-lg bg-zinc-950 dark:bg-zinc-50 text-white dark:text-zinc-950 flex items-center justify-center font-mono font-bold text-xs tracking-tight transition-transform group-hover:scale-105">
-                A.
+                A<span class="text-blue-600 dark:text-blue-600">.</span>
             </span>
             <span class="hidden md:inline-block font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-950 dark:group-hover:text-white transition-colors">
                 Anang.Dev
@@ -48,8 +48,22 @@
             </a>
         </div>
 
-        <!-- Utilities: Language, Theme & Mobile Menu -->
+        <!-- Utilities: Command Palette, Language, Theme & Mobile Menu -->
         <div class="flex items-center gap-2 text-xs font-medium">
+            <!-- Command Palette Trigger (Ctrl+K / ⌘K) -->
+            <button
+                type="button"
+                onclick="window.dispatchEvent(new CustomEvent('open-command-palette'))"
+                aria-label="{{ __('portfolio.cmd.trigger_label') }}"
+                title="{{ __('portfolio.cmd.trigger_label') }} (Ctrl+K)"
+                class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 hover:border-blue-600 dark:hover:border-sky-400 text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white font-mono text-[11px] transition-colors cursor-pointer"
+            >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+                </svg>
+                <span>⌘K</span>
+            </button>
+
             <!-- Language Switcher -->
             <div class="flex items-center rounded-lg bg-zinc-100 dark:bg-zinc-900 p-0.5 border border-zinc-200 dark:border-zinc-800 font-mono text-[11px]">
                 <a href="{{ route('locale.switch', 'id') }}" class="px-2 py-1 rounded-md transition-colors {{ app()->getLocale() === 'id' ? 'bg-zinc-950 text-white dark:bg-zinc-50 dark:text-zinc-950 font-semibold' : 'text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white' }}">
