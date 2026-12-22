@@ -106,12 +106,12 @@
         }
     </style>
 </head>
-<body class="bg-white dark:bg-[#0A0F1D] min-h-screen text-[#0F172A] dark:text-[#F8FAFC] font-sans antialiased overflow-x-hidden max-w-full relative selection:bg-blue-500/20 selection:text-blue-700 dark:selection:text-blue-300 transition-colors duration-300">
+<body class="bg-white dark:bg-[#09090B] min-h-screen text-zinc-950 dark:text-zinc-50 font-sans antialiased overflow-x-hidden max-w-full relative selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-zinc-950 transition-colors duration-300">
     
-    <!-- Top Reading Scroll Progress Bar (Point 1) -->
+    <!-- Top Reading Scroll Progress Bar (Monochrome Precision) -->
     <div 
         id="scroll-progress-bar" 
-        class="fixed top-0 left-0 h-[2.5px] w-0 bg-gradient-to-r from-blue-600 via-sky-400 to-indigo-500 z-[100] transition-[width] duration-75 ease-out pointer-events-none shadow-[0_0_10px_rgba(37,99,235,0.7)] dark:shadow-[0_0_12px_rgba(56,189,248,0.8)]"
+        class="fixed top-0 left-0 h-[2px] w-0 bg-zinc-950 dark:bg-zinc-50 z-[100] transition-[width] duration-75 ease-out pointer-events-none"
         role="progressbar"
         aria-label="Reading progress"
         aria-valuenow="0"
@@ -119,11 +119,11 @@
         aria-valuemax="100"
     ></div>
     
-    <!-- Full Width Seamless Container -->
-    <div class="max-w-7xl mx-auto min-h-screen flex flex-col justify-between relative px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0A0F1D]">
+    <!-- Full Width Seamless Container with Subtle Swiss Architectural Border -->
+    <div class="max-w-7xl mx-auto min-h-screen flex flex-col justify-between relative px-4 sm:px-6 lg:px-10 bg-white dark:bg-[#09090B] border-x border-zinc-200/70 dark:border-zinc-800/70">
 
         <div>
-            <!-- Top Centered Navigation Bar -->
+            <!-- Top Architectural Navigation Bar -->
             <x-navbar />
 
             <!-- Page Content -->
@@ -132,44 +132,44 @@
             </main>
         </div>
 
-        <!-- Footer -->
+        <!-- Swiss Minimalist Architectural Footer -->
         @php
             $layoutProfile = \App\Models\ProfileSetting::current();
         @endphp
-        <footer class="mt-24 border-t border-slate-100 dark:border-slate-800/80 py-8 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <footer class="mt-20 border-t border-zinc-200 dark:border-zinc-800 py-8 text-xs text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5 font-mono text-[11px]">
+                <span class="w-1.5 h-1.5 bg-zinc-950 dark:bg-zinc-50"></span>
                 <span>{{ $layoutProfile?->display_name ?? 'Anang Muhamad Lutfi' }} &copy; {{ date('Y') }}. {{ __('portfolio.common.all_rights_reserved') }}</span>
             </div>
             
-            <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
-                <a href="{{ route('cv.view') }}" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium flex items-center gap-1 text-slate-700 dark:text-slate-200">
-                    <svg class="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-6 font-medium">
+                <a href="{{ route('cv.view') }}" class="hover:text-zinc-950 dark:hover:text-white transition-colors flex items-center gap-1.5 text-zinc-700 dark:text-zinc-200">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     <span>{{ __('portfolio.cv.view_cv') }}</span>
                 </a>
-                <a href="{{ route('cv.download') }}" target="_blank" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium flex items-center gap-1 text-slate-700 dark:text-slate-200">
-                    <svg class="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                <a href="{{ route('cv.download') }}" target="_blank" class="hover:text-zinc-950 dark:hover:text-white transition-colors flex items-center gap-1.5 text-zinc-700 dark:text-zinc-200">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     <span>CV (PDF)</span>
                 </a>
-                <a href="{{ $layoutProfile?->github_url ?? 'https://github.com/AnangML' }}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <a href="{{ $layoutProfile?->github_url ?? 'https://github.com/AnangML' }}" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white transition-colors">
                     GitHub
                 </a>
                 @if($layoutProfile?->linkedin_url)
-                    <a href="{{ $layoutProfile->linkedin_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                    <a href="{{ $layoutProfile->linkedin_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white transition-colors">
                         LinkedIn
                     </a>
                 @endif
-                <a href="{{ route('home') }}#about" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <a href="{{ route('home') }}#about" class="hover:text-zinc-950 dark:hover:text-white transition-colors">
                     {{ __('portfolio.nav.about') }}
                 </a>
-                <a href="{{ route('home') }}#work" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <a href="{{ route('home') }}#work" class="hover:text-zinc-950 dark:hover:text-white transition-colors">
                     {{ __('portfolio.nav.work') }}
                 </a>
-                <a href="{{ route('home') }}#contact" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <a href="{{ route('home') }}#contact" class="hover:text-zinc-950 dark:hover:text-white transition-colors">
                     {{ __('portfolio.nav.contact') }}
                 </a>
             </div>

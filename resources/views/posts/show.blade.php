@@ -3,9 +3,9 @@
         
         <!-- Navigation Back Link -->
         <div class="mb-8">
-            <a href="{{ route('home') }}#blog" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors group">
+            <a href="{{ route('home') }}#blog" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors group">
                 <svg class="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
                 <span>Kembali ke Engineering Notes</span>
             </a>
@@ -15,28 +15,28 @@
         <header class="mb-10 reveal-on-scroll">
             <div class="flex flex-wrap items-center gap-2 mb-4 text-xs font-mono">
                 @foreach($post->categories as $category)
-                    <span class="px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60 font-medium">
+                    <span class="px-2.5 py-0.5 rounded bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 font-semibold">
                         {{ $category->name }}
                     </span>
                 @endforeach
                 
                 @if($post->published_at)
-                    <span class="text-slate-400 dark:text-slate-500">
+                    <span class="text-zinc-400 dark:text-zinc-500">
                         &bull; {{ $post->published_at->format('d M Y') }}
                     </span>
                 @endif
 
-                <span class="text-slate-400 dark:text-slate-500">
+                <span class="text-zinc-400 dark:text-zinc-500">
                     &bull; {{ $post->reading_time }}
                 </span>
             </div>
 
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] text-zinc-950 dark:text-zinc-50 leading-tight">
                 {{ $post->title }}
             </h1>
 
             @if($post->excerpt)
-                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 mt-4 leading-relaxed font-normal border-l-2 border-blue-500 pl-4 py-1 italic bg-blue-50/30 dark:bg-blue-950/20 rounded-r-xl">
+                <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 mt-4 leading-relaxed font-normal border-l-2 border-zinc-950 dark:border-zinc-400 pl-4 py-1 italic bg-zinc-50 dark:bg-zinc-900/50 rounded-r-lg">
                     {{ $post->excerpt }}
                 </p>
             @endif
@@ -44,32 +44,32 @@
 
         <!-- Cover Image (If Uploaded) -->
         @if($post->cover_image_url)
-            <div class="mb-10 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 aspect-video bg-slate-100 dark:bg-slate-900 shadow-sm">
+            <div class="mb-10 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 aspect-video bg-zinc-100 dark:bg-zinc-900">
                 <img src="{{ $post->cover_image_url }}" alt="{{ $post->title }}" class="w-full h-full object-cover">
             </div>
         @endif
 
         <!-- Article Body Content -->
-        <div class="prose prose-slate dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base space-y-6 pt-2 pb-12 border-b border-slate-100 dark:border-slate-800 whitespace-pre-line">
+        <div class="prose prose-zinc dark:prose-invert max-w-none text-zinc-700 dark:text-zinc-300 leading-relaxed text-sm sm:text-base space-y-6 pt-2 pb-12 border-b border-zinc-200 dark:border-zinc-800 whitespace-pre-line">
             {{ $post->content }}
         </div>
 
         <!-- Related Notes / Bottom Explore -->
         @if($relatedPosts->isNotEmpty())
             <div class="mt-12 pt-6">
-                <h3 class="text-base font-bold text-[#0F172A] dark:text-[#F8FAFC] mb-5">
+                <h3 class="text-base font-bold text-zinc-950 dark:text-zinc-50 mb-5">
                     Catatan Arsitektur Terkait
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     @foreach($relatedPosts as $rel)
-                        <a href="{{ route('posts.show', $rel->slug) }}" class="p-5 rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200/90 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 transition-all hover:-translate-y-1 block shadow-xs group">
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-medium">
+                        <a href="{{ route('posts.show', $rel->slug) }}" class="p-5 rounded-xl bg-white dark:bg-[#09090B] border border-zinc-200 dark:border-zinc-800 hover:border-zinc-950 dark:hover:border-zinc-500 transition-colors block group">
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium">
                                 {{ $rel->categories->first()?->name ?? 'Note' }}
                             </span>
-                            <h4 class="text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mt-2 leading-snug">
+                            <h4 class="text-sm font-bold text-zinc-950 dark:text-zinc-50 group-hover:underline underline-offset-4 mt-2 leading-snug">
                                 {{ $rel->title }}
                             </h4>
-                            <span class="text-[11px] font-mono text-slate-400 mt-2 block">
+                            <span class="text-[11px] font-mono text-zinc-400 mt-2 block">
                                 {{ $rel->reading_time }}
                             </span>
                         </a>

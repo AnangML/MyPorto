@@ -21,9 +21,9 @@
         
         <!-- Navigation Back Link -->
         <div class="mb-8">
-            <a href="{{ route('home') }}#work" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors group">
+            <a href="{{ route('home') }}#work" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors group">
                 <svg class="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
                 <span>{{ __('portfolio.projects.back_to_work') }}</span>
             </a>
@@ -33,30 +33,30 @@
         <header class="mb-10 reveal-on-scroll">
             <div class="flex flex-wrap items-center gap-2 mb-4">
                 @foreach($project->categories as $category)
-                    <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">
+                    <span class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950">
                         {{ $category->name }}
                     </span>
                 @endforeach
                 
                 @if($project->started_at)
-                    <span class="text-xs font-mono text-slate-400 dark:text-slate-500">
+                    <span class="text-xs font-mono text-zinc-400 dark:text-zinc-500">
                         &bull; {{ $project->started_at->format('M Y') }} {{ $project->completed_at ? '— ' . $project->completed_at->format('M Y') : '— Present' }}
                     </span>
                 @endif
             </div>
 
-            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-zinc-950 dark:text-zinc-50 leading-tight">
                 {{ $project->title }}
             </h1>
 
-            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 mt-4 leading-relaxed font-normal">
+            <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 mt-4 leading-relaxed font-normal">
                 {{ $project->summary }}
             </p>
 
             <!-- Action Buttons Group (Demo & Repository) -->
-            <div class="flex flex-wrap items-center gap-4 pt-6">
+            <div class="flex flex-wrap items-center gap-3 pt-6">
                 @if($project->project_url)
-                    <a href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs shadow-sm shadow-blue-500/20 hover:-translate-y-0.5 transition-all">
+                    <a href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-50 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-semibold text-xs transition-colors">
                         <span>{{ __('portfolio.projects.live_demo') }}</span>
                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -65,8 +65,8 @@
                 @endif
 
                 @if($project->repository_url)
-                    <a href="{{ $project->repository_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 text-slate-800 dark:text-slate-200 font-medium text-xs shadow-xs hover:-translate-y-0.5 transition-all">
-                        <svg class="w-4 h-4 text-slate-700 dark:text-slate-300" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <a href="{{ $project->repository_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white dark:bg-[#09090B] border border-zinc-300 dark:border-zinc-700 hover:border-zinc-950 dark:hover:border-zinc-400 text-zinc-900 dark:text-zinc-100 font-semibold text-xs transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
                         <span>{{ __('portfolio.projects.source_code') }}</span>
                     </a>
                 @endif
@@ -75,36 +75,35 @@
 
         @if($project->cover_image_url)
             <!-- Project Cover Showcase / Browser Mockup -->
-            <div class="mb-10 rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#1E293B] shadow-sm shadow-slate-200/50 dark:shadow-none">
+            <div class="mb-10 rounded-xl sm:rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#09090B]">
                 <!-- Browser Header Bar -->
-                <div class="flex items-center justify-between px-4 py-2.5 bg-slate-100/70 dark:bg-[#0F172A] border-b border-slate-200/80 dark:border-slate-800 text-xs">
+                <div class="flex items-center justify-between px-4 py-2.5 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-xs">
                     <div class="flex items-center gap-1.5">
-                        <span class="w-3 h-3 rounded-full bg-red-400/80"></span>
-                        <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
-                        <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
                     </div>
                     
-                    <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate max-w-xs px-3 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800">
+                    <div class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 truncate max-w-xs px-3 py-0.5 rounded bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
                         {{ $project->project_url ? parse_url($project->project_url, PHP_URL_HOST) ?? $project->slug : $project->slug }}
                     </div>
 
-                    <!-- Eye Review Button in Toolbar -->
                     <button 
                         type="button" 
                         @click="openLightbox('{{ $project->cover_image_url }}', '{{ addslashes($project->title) }}')"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-blue-950/60 border border-slate-200/80 dark:border-slate-700/80 hover:border-blue-400 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all shadow-2xs group/btn cursor-pointer"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-950 dark:hover:border-zinc-400 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors cursor-pointer"
                         title="Review / Perbesar Gambar Aplikasi">
-                        <svg class="w-3.5 h-3.5 text-slate-500 group-hover/btn:text-blue-600 dark:text-slate-400 dark:group-hover/btn:text-blue-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                         </svg>
                         <span class="hidden sm:inline">Review Gambar</span>
                     </button>
                 </div>
 
-                <!-- Showcase Image with Interactive Hover Overlay -->
+                <!-- Showcase Image -->
                 <div 
-                    class="aspect-video w-full bg-slate-50 dark:bg-slate-950 overflow-hidden relative flex items-center justify-center group/cover cursor-zoom-in"
+                    class="aspect-video w-full bg-zinc-50 dark:bg-zinc-950 overflow-hidden relative flex items-center justify-center group/cover cursor-zoom-in"
                     @click="openLightbox('{{ $project->cover_image_url }}', '{{ addslashes($project->title) }}')"
                 >
                     <img 
@@ -113,10 +112,9 @@
                         class="w-full h-full object-cover object-top transition-transform duration-500 group-hover/cover:scale-[1.02]"
                     />
 
-                    <!-- Hover Pill with Eye Icon -->
-                    <div class="absolute inset-0 bg-slate-950/25 opacity-0 group-hover/cover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/85 backdrop-blur-md text-white text-xs font-semibold border border-white/20 shadow-xl transform translate-y-2 group-hover/cover:translate-y-0 transition-transform duration-300">
-                            <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div class="absolute inset-0 bg-zinc-950/30 opacity-0 group-hover/cover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-950 text-white text-xs font-semibold border border-white/20">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                             </svg>
@@ -128,30 +126,30 @@
         @endif
 
         <!-- Project Meta Information Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-5 rounded-2xl bg-slate-50/80 dark:bg-[#1E293B]/70 border border-slate-100 dark:border-slate-800 mb-12 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-5 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 mb-12 text-xs">
             <div>
-                <span class="text-slate-400 dark:text-slate-500 font-mono uppercase block mb-1">
+                <span class="text-zinc-400 dark:text-zinc-500 font-mono uppercase block mb-1">
                     {{ __('portfolio.projects.role') }}
                 </span>
-                <span class="font-semibold text-slate-800 dark:text-slate-200">
+                <span class="font-semibold text-zinc-900 dark:text-zinc-100">
                     {{ $project->role ?? 'Lead Backend Developer' }}
                 </span>
             </div>
 
             <div>
-                <span class="text-slate-400 dark:text-slate-500 font-mono uppercase block mb-1">Client / Context</span>
-                <span class="font-semibold text-slate-800 dark:text-slate-200">
+                <span class="text-zinc-400 dark:text-zinc-500 font-mono uppercase block mb-1">Client / Context</span>
+                <span class="font-semibold text-zinc-900 dark:text-zinc-100">
                     {{ $project->client_name ?? 'Professional Project' }}
                 </span>
             </div>
 
             <div>
-                <span class="text-slate-400 dark:text-slate-500 font-mono uppercase block mb-1">
+                <span class="text-zinc-400 dark:text-zinc-500 font-mono uppercase block mb-1">
                     {{ __('portfolio.projects.technologies') }}
                 </span>
                 <div class="flex flex-wrap gap-1 mt-0.5">
                     @foreach($project->technologies as $tech)
-                        <span class="px-2 py-0.5 rounded-md bg-white dark:bg-[#0A0F1D] text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700 text-[10px] font-mono">
+                        <span class="px-2 py-0.5 rounded bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 text-[10px] font-mono">
                             {{ $tech->name }}
                         </span>
                     @endforeach
@@ -160,8 +158,8 @@
         </div>
 
         <!-- Main Case Study Content -->
-        <div class="prose prose-slate dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 leading-relaxed space-y-6">
-            <h2 class="text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC] pb-2 border-b border-slate-100 dark:border-slate-800">
+        <div class="prose prose-zinc dark:prose-invert max-w-none text-zinc-700 dark:text-zinc-300 leading-relaxed space-y-6">
+            <h2 class="text-xl font-bold text-zinc-950 dark:text-zinc-50 pb-2 border-b border-zinc-200 dark:border-zinc-800">
                 {{ __('portfolio.projects.overview') }}
             </h2>
 
@@ -171,15 +169,15 @@
         </div>
 
         @if(! empty($project->screenshots_urls))
-            <!-- Gallery Section with Lightbox Triggers -->
-            <div class="mt-12 pt-8 border-t border-slate-100 dark:border-slate-800 space-y-4">
-                <h3 class="text-base sm:text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+            <!-- Gallery Section -->
+            <div class="mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800 space-y-4">
+                <h3 class="text-base sm:text-lg font-bold text-zinc-950 dark:text-zinc-50">
                     Tangkapan Layar &amp; Antarmuka Proyek
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     @foreach($project->screenshots_urls as $screenshot)
                         <div 
-                            class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1E293B] shadow-xs group cursor-zoom-in relative"
+                            class="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#09090B] hover:border-zinc-950 dark:hover:border-zinc-500 transition-colors group cursor-zoom-in relative"
                             @click="openLightbox('{{ $screenshot['url'] }}', 'Screenshot {{ addslashes($project->title) }}')"
                         >
                             <div class="aspect-video overflow-hidden relative">
@@ -189,15 +187,6 @@
                                     class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                                     loading="lazy"
                                 />
-
-                                <div class="absolute inset-0 bg-slate-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                                    <span class="p-2.5 rounded-full bg-slate-900/85 backdrop-blur-md text-white border border-white/20 shadow-lg">
-                                        <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                        </svg>
-                                    </span>
-                                </div>
                             </div>
                         </div>
                     @endforeach
@@ -207,21 +196,21 @@
 
         <!-- Recommended Projects Section -->
         @if($relatedProjects->isNotEmpty())
-            <div class="mt-20 pt-10 border-t border-slate-100 dark:border-slate-800">
-                <h3 class="text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC] mb-6">
+            <div class="mt-16 pt-10 border-t border-zinc-200 dark:border-zinc-800">
+                <h3 class="text-lg font-bold text-zinc-950 dark:text-zinc-50 mb-6">
                     Explore More Work
                 </h3>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 reveal-stagger-group">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 reveal-stagger-group">
                     @foreach($relatedProjects as $rel)
-                        <a href="{{ route('projects.show', $rel->slug) }}" class="group stagger-item p-5 rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200/90 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-500 transition-all hover:-translate-y-1 block shadow-xs">
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-medium">
+                        <a href="{{ route('projects.show', $rel->slug) }}" class="group stagger-item p-5 rounded-xl bg-white dark:bg-[#09090B] border border-zinc-200 dark:border-zinc-800 hover:border-zinc-950 dark:hover:border-zinc-500 transition-colors block">
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium">
                                 {{ $rel->categories->first()?->name ?? 'Project' }}
                             </span>
-                            <h4 class="text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mt-2">
+                            <h4 class="text-sm font-bold text-zinc-950 dark:text-zinc-50 group-hover:underline underline-offset-4 mt-2">
                                 {{ $rel->title }}
                             </h4>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 line-clamp-2">
                                 {{ $rel->summary }}
                             </p>
                         </a>

@@ -165,7 +165,7 @@ class PublicPortfolioTest extends TestCase
         $response->assertSee('PostgreSQL');
         $response->assertSee('Backend &amp; Database Developer', false);
         // Verify navbar item 'Karya' is actively highlighted on project detail page
-        $response->assertSee('data-target="work" class="nav-spy-link nav-anchor px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-blue-600 text-white', false);
+        $response->assertSee('data-target="work" class="nav-spy-link nav-anchor px-3 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-all duration-200 bg-zinc-950 text-white', false);
     }
 
     public function test_non_existent_project_returns_404(): void

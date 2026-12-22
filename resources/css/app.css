@@ -47,7 +47,7 @@
     }
 
     html.dark {
-        background-color: #0A0F1D;
+        background-color: #09090B;
     }
 
     body {
@@ -59,6 +59,18 @@
         position: relative;
         font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
         font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle Swiss Architectural Micro-Grid */
+    .swiss-grid-bg {
+        background-image: linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+        background-size: 48px 48px;
+    }
+
+    html.dark .swiss-grid-bg {
+        background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
     }
 
     @media (prefers-reduced-motion: reduce) {
