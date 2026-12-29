@@ -44,6 +44,7 @@ class ProfileController extends Controller
             'profile_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'remove_profile_photo' => ['nullable', 'boolean'],
             'cv_file' => ['nullable', 'file', 'mimes:pdf', 'max:5120'],
+            'remove_cv_file' => ['nullable', 'boolean'],
         ]);
 
         $profile = ProfileSetting::firstOrNew(['id' => 1]);
@@ -69,6 +70,15 @@ class ProfileController extends Controller
             $validated['profile_photo_path'] = $path;
         }
         unset($validated['profile_photo']);
+
+        // Handle CV removal (a newly uploaded CV below still takes precedence)
+        if ($request->boolean('remove_cv_file')) {
+            if ($profile->cv_file_path && Storage::disk('public')->exists($profile->cv_file_path)) {
+                Storage::disk('public')->delete($profile->cv_file_path);
+            }
+            $validated['cv_file_path'] = null;
+        }
+        unset($validated['remove_cv_file']);
 
         if ($request->hasFile('cv_file')) {
             if ($profile->cv_file_path && Storage::disk('public')->exists($profile->cv_file_path)) {

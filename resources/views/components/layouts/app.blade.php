@@ -160,12 +160,14 @@
                     </svg>
                     <span>{{ __('portfolio.cv.view_cv') }}</span>
                 </a>
-                <a href="{{ route('cv.download') }}" target="_blank" class="hover:text-zinc-950 dark:hover:text-white transition-colors flex items-center gap-1.5 text-zinc-700 dark:text-zinc-200">
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    <span>CV (PDF)</span>
-                </a>
+                @if($layoutProfile?->cv_file_path)
+                    <a href="{{ route('cv.download') }}" target="_blank" class="hover:text-zinc-950 dark:hover:text-white transition-colors flex items-center gap-1.5 text-zinc-700 dark:text-zinc-200">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>CV (PDF)</span>
+                    </a>
+                @endif
                 <a href="{{ $layoutProfile?->github_url ?? 'https://github.com/AnangML' }}" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white transition-colors">
                     GitHub
                 </a>

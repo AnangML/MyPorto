@@ -80,14 +80,16 @@
         'url' => route('cv.view'),
         'icon' => 'file',
     ];
-    $paletteItems[] = [
-        'group' => __('portfolio.cmd.group_actions'),
-        'label' => __('portfolio.cmd.action_download_cv'),
-        'meta' => 'PDF',
-        'type' => 'download',
-        'url' => route('cv.download'),
-        'icon' => 'download',
-    ];
+    if ($profile?->cv_file_path) {
+        $paletteItems[] = [
+            'group' => __('portfolio.cmd.group_actions'),
+            'label' => __('portfolio.cmd.action_download_cv'),
+            'meta' => 'PDF',
+            'type' => 'download',
+            'url' => route('cv.download'),
+            'icon' => 'download',
+        ];
+    }
     $paletteItems[] = [
         'group' => __('portfolio.cmd.group_actions'),
         'label' => __('portfolio.cmd.action_copy_email'),

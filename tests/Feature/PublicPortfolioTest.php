@@ -9,6 +9,7 @@ use App\Models\Project;
 use Database\Seeders\PortfolioSeeder;
 use Database\Seeders\TrainingSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PublicPortfolioTest extends TestCase
@@ -261,6 +262,34 @@ class PublicPortfolioTest extends TestCase
         $response->assertSee('Curriculum Vitae');
         $response->assertSee('Centralized Certificate Management System');
         $response->assertSee('Laravel Framework');
+        $response->assertSee("viewMode: 'web'", false);
+        $response->assertDontSee('<iframe', false);
+    }
+
+    public function test_cv_preview_route_redirects_when_file_not_uploaded(): void
+    {
+        $response = $this->get(route('cv.preview'));
+
+        $response->assertRedirect(route('cv.view'));
+        $response->assertSessionHas('info');
+    }
+
+    public function test_interactive_cv_view_embeds_uploaded_pdf_preview(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('cv/resume.pdf', '%PDF-1.4 test');
+        ProfileSetting::firstOrFail()->update(['cv_file_path' => 'cv/resume.pdf']);
+
+        $viewResponse = $this->get(route('cv.view'));
+        $viewResponse->assertStatus(200);
+        $viewResponse->assertSee(route('cv.preview'), false);
+        $viewResponse->assertSee('<iframe', false);
+        $viewResponse->assertSee("viewMode: 'pdf'", false);
+
+        $previewResponse = $this->get(route('cv.preview'));
+        $previewResponse->assertOk();
+        $previewResponse->assertHeader('Content-Type', 'application/pdf');
+        $this->assertStringContainsString('inline', (string) $previewResponse->headers->get('Content-Disposition'));
     }
 
     public function test_homepage_contains_link_to_interactive_cv_view(): void

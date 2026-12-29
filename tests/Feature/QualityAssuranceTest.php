@@ -115,6 +115,46 @@ class QualityAssuranceTest extends TestCase
         $downloadResponse->assertOk();
     }
 
+    public function test_admin_can_remove_cv_and_web_cv_still_renders_cms_projects(): void
+    {
+        Storage::fake('public');
+        $profile = ProfileSetting::current();
+
+        $fakePdf = UploadedFile::fake()->create('Resume-Anang.pdf', 500, 'application/pdf');
+        $this->actingAs($this->admin)->put('/admin/profile', [
+            'display_name' => 'Anang Muhamad Lutfi',
+            'headline_id' => 'Backend Engineer',
+            'headline_en' => 'Backend Engineer',
+            'bio_id' => 'Bio',
+            'bio_en' => 'Bio',
+            'cv_file' => $fakePdf,
+        ]);
+
+        $profile->refresh();
+        $this->assertNotNull($profile->cv_file_path);
+        $oldPath = $profile->cv_file_path;
+
+        $removeResponse = $this->actingAs($this->admin)->put('/admin/profile', [
+            'display_name' => 'Anang Muhamad Lutfi',
+            'headline_id' => 'Backend Engineer',
+            'headline_en' => 'Backend Engineer',
+            'bio_id' => 'Bio',
+            'bio_en' => 'Bio',
+            'remove_cv_file' => '1',
+        ]);
+
+        $removeResponse->assertRedirect('/admin/profile');
+        $profile->refresh();
+        $this->assertNull($profile->cv_file_path);
+        Storage::disk('public')->assertMissing($oldPath);
+
+        $this->get(route('cv.view'))
+            ->assertOk()
+            ->assertSee('Centralized Certificate Management System')
+            ->assertSee("viewMode: 'web'", false)
+            ->assertDontSee(route('cv.preview'), false);
+    }
+
     public function test_contact_form_throttling_triggers_after_rate_limit_exceeded(): void
     {
         // First 5 attempts should succeed

@@ -44,6 +44,18 @@ Route::post('/contact', [ContactController::class, 'store'])
 // Interactive CV Preview & Download Routes
 Route::get('/cv/view', [CvController::class, 'show'])->name('cv.view');
 
+Route::get('/cv/preview', function (): RedirectResponse|StreamedResponse {
+    $profile = ProfileSetting::current();
+
+    if ($profile?->cv_file_path && Storage::disk('public')->exists($profile->cv_file_path)) {
+        return Storage::disk('public')->response($profile->cv_file_path, 'Resume-Anang-Muhamad-Lutfi.pdf', [
+            'Content-Type' => 'application/pdf',
+        ]);
+    }
+
+    return redirect()->route('cv.view')->with('info', 'CV sedang dalam proses pembaruan oleh pemilik portofolio.');
+})->name('cv.preview');
+
 Route::get('/cv', function (): RedirectResponse|StreamedResponse {
     $profile = ProfileSetting::current();
 

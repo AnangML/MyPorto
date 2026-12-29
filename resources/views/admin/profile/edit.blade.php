@@ -16,7 +16,7 @@
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
-                    <span>Pratinjau CV Web</span>
+                    <span>Pratinjau CV</span>
                 </a>
                 @if($profile->cv_file_path)
                     <a href="{{ route('cv.download') }}" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
@@ -28,6 +28,17 @@
                 @endif
             </div>
         </div>
+
+        @if($errors->any())
+            <div class="p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 text-xs space-y-1">
+                <p class="font-semibold">Periksa kembali data berikut:</p>
+                <ul class="list-disc list-inside space-y-0.5">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
         <form method="POST" action="{{ route('admin.profile.update') }}" enctype="multipart/form-data" class="space-y-6">
             @csrf
@@ -316,7 +327,7 @@
                     </div>
                 </div>
 
-                <div class="pt-2">
+                <div class="pt-2 space-y-3" x-data="{ cvName: null }">
                     <label for="cv_file" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                         Unggah Berkas CV / Resume (Format PDF, Maks. 5MB)
                     </label>
@@ -325,12 +336,33 @@
                         id="cv_file" 
                         name="cv_file" 
                         accept="application/pdf"
+                        @change="cvName = $event.target.files[0]?.name ?? null"
                         class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-950/60 dark:file:text-blue-300 cursor-pointer"
                     />
-                    @if($profile->cv_file_path)
-                        <p class="text-[11px] text-slate-400 mt-1 font-mono">
-                            Berkas aktif tersimpan: {{ $profile->cv_file_path }}
+                    <template x-if="cvName">
+                        <p class="text-[11px] text-blue-600 dark:text-sky-400 font-medium">
+                            Berkas dipilih: <span x-text="cvName"></span> — klik "Simpan Perubahan Profil" untuk mengunggah.
                         </p>
+                    </template>
+                    @error('cv_file')
+                        <p class="text-xs text-red-500">{{ $message }}</p>
+                    @enderror
+                    @if($profile->cv_file_path)
+                        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-200/80 dark:border-slate-700">
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-semibold text-slate-700 dark:text-slate-200">Berkas CV Aktif</p>
+                                <p class="text-[11px] text-slate-400 font-mono truncate">{{ $profile->cv_file_path }}</p>
+                            </div>
+                            <a href="{{ route('cv.download') }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500 transition-colors shrink-0">
+                                Unduh CV
+                            </a>
+                        </div>
+                        <label class="flex items-center gap-2 text-xs text-red-600 dark:text-red-400 font-medium cursor-pointer hover:underline">
+                            <input type="checkbox" name="remove_cv_file" value="1" class="rounded border-slate-300 text-red-600 focus:ring-red-500">
+                            <span>Hapus berkas CV PDF (CV Web tetap tampil dari data CMS)</span>
+                        </label>
+                    @else
+                        <p class="text-[11px] text-slate-400">Belum ada berkas CV PDF yang diunggah.</p>
                     @endif
                 </div>
             </div>

@@ -26,6 +26,10 @@
     :description="__('portfolio.cv.page_description', ['name' => $name])"
 >
     <style>
+        [x-cloak] {
+            display: none !important;
+        }
+
         @media print {
             @page {
                 size: A4 portrait;
@@ -72,7 +76,12 @@
         }
     </style>
 
-    <section class="cv-sheet-wrapper pt-24 sm:pt-28 pb-12 max-w-4xl mx-auto">
+    @php
+        $hasCvPdf = (bool) ($profile?->cv_file_path);
+        $defaultViewMode = $hasCvPdf ? 'pdf' : 'web';
+    @endphp
+
+    <section class="cv-sheet-wrapper pt-24 sm:pt-28 pb-12 max-w-4xl mx-auto" x-data="{ viewMode: @js($defaultViewMode) }">
         <!-- Top Action Toolbar -->
         <div class="cv-no-print mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
             <div class="flex items-center gap-3">
@@ -89,6 +98,27 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5">
+                @if($profile?->cv_file_path)
+                    <div class="inline-flex p-0.5 rounded-lg bg-white dark:bg-[#09090B] border border-zinc-200 dark:border-zinc-800">
+                        <button
+                            type="button"
+                            @click="viewMode = 'web'"
+                            :class="viewMode === 'web' ? 'bg-zinc-950 text-white dark:bg-zinc-50 dark:text-zinc-950' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'"
+                            class="px-3 py-1.5 rounded-md text-[11px] font-semibold transition-colors cursor-pointer"
+                        >
+                            {{ __('portfolio.cv.tab_web') }}
+                        </button>
+                        <button
+                            type="button"
+                            @click="viewMode = 'pdf'"
+                            :class="viewMode === 'pdf' ? 'bg-zinc-950 text-white dark:bg-zinc-50 dark:text-zinc-950' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'"
+                            class="px-3 py-1.5 rounded-md text-[11px] font-semibold transition-colors cursor-pointer"
+                        >
+                            {{ __('portfolio.cv.tab_pdf') }}
+                        </button>
+                    </div>
+                @endif
+
                 <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-[#09090B] border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:border-zinc-950 dark:hover:border-zinc-500 transition-colors cursor-pointer">
                     <svg class="w-4 h-4 text-zinc-500 dark:text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
@@ -108,7 +138,7 @@
         </div>
 
         <!-- Swiss Minimalist Architectural A4 Sheet -->
-        <article class="cv-paper bg-white dark:bg-[#09090B] border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden">
+        <article @if($hasCvPdf) x-cloak @endif x-show="viewMode === 'web'" class="cv-paper bg-white dark:bg-[#09090B] border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden">
             <!-- Top Editorial Monochrome Rule -->
             <div class="h-1 w-full bg-zinc-950 dark:bg-zinc-100"></div>
 
@@ -336,5 +366,29 @@
                 @endif
             </div>
         </article>
+
+        @if($profile?->cv_file_path)
+            <div x-show="viewMode === 'pdf'" x-cloak class="cv-no-print rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-3 sm:p-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 px-1 pb-3">
+                    <div class="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        <span>{{ __('portfolio.cv.pdf_active_label') }}</span>
+                    </div>
+                    <span class="text-[11px] font-mono text-zinc-400 truncate">{{ basename($profile->cv_file_path) }}</span>
+                </div>
+
+                <div class="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#09090B]">
+                    <iframe
+                        src="{{ route('cv.preview') }}?v={{ $profile->updated_at?->timestamp }}"
+                        class="w-full h-[80vh] min-h-[560px]"
+                        title="{{ __('portfolio.cv.page_title', ['name' => $name]) }}"
+                    ></iframe>
+                </div>
+
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-3 px-1">
+                    {{ __('portfolio.cv.pdf_fallback_hint') }}
+                </p>
+            </div>
+        @endif
     </section>
 </x-layouts.app>
