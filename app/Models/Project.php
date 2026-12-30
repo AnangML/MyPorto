@@ -95,6 +95,16 @@ class Project extends Model
     }
 
     /**
+     * Two-letter monogram used for monochrome cover placeholders.
+     */
+    public function getMonogramAttribute(): string
+    {
+        $clean = preg_replace('/[^A-Za-z0-9]/', '', $this->title) ?? '';
+
+        return $clean !== '' ? mb_strtoupper(mb_substr($clean, 0, 2)) : 'PR';
+    }
+
+    /**
      * Get the public URL for the project cover / showcase image.
      */
     public function getCoverImageUrlAttribute(): ?string

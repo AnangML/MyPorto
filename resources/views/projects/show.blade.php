@@ -109,7 +109,7 @@
                     <img 
                         src="{{ $project->cover_image_url }}" 
                         alt="{{ $project->title }}" 
-                        class="w-full h-full object-cover object-top transition-transform duration-500 group-hover/cover:scale-[1.02]"
+                        class="w-full h-full object-cover object-top grayscale-[15%] group-hover/cover:grayscale-0 transition-all duration-500 group-hover/cover:scale-[1.02]"
                     />
 
                     <div class="absolute inset-0 bg-zinc-950/30 opacity-0 group-hover/cover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -123,45 +123,112 @@
                     </div>
                 </div>
             </div>
+        @else
+            <!-- Monochrome Cover Placeholder -->
+            <div class="mb-10 rounded-xl sm:rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#09090B]">
+                <div class="flex items-center justify-between px-4 py-2.5 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-xs">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                    </div>
+                    <div class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 truncate max-w-xs px-3 py-0.5 rounded bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+                        {{ $project->slug }}
+                    </div>
+                    <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">Case Study</span>
+                </div>
+
+                <div class="aspect-[16/9] sm:aspect-video w-full swiss-grid-bg flex flex-col items-center justify-center p-6 sm:p-10 text-center">
+                    <span class="font-mono text-4xl sm:text-6xl font-bold tracking-[-0.04em] text-zinc-900 dark:text-zinc-100">
+                        {{ $project->monogram }}
+                    </span>
+                    <span class="mt-3 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+                        {{ $project->role ?? 'Software Engineering' }}
+                    </span>
+                    <h2 class="mt-3 text-lg sm:text-2xl font-bold tracking-[-0.02em] text-zinc-950 dark:text-zinc-50 max-w-xl">
+                        {{ $project->title }}
+                    </h2>
+                    @if($project->technologies->isNotEmpty())
+                        <div class="mt-4 flex flex-wrap justify-center gap-1.5">
+                            @foreach($project->technologies->take(4) as $tech)
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/85 dark:bg-zinc-950/85 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300">
+                                    {{ $tech->name }}
+                                </span>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+            </div>
         @endif
 
-        <!-- Project Meta Information Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-5 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 mb-12 text-xs">
-            <div>
-                <span class="text-zinc-400 dark:text-zinc-500 font-mono uppercase block mb-1">
+        <!-- Project Spec Sheet -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-200 dark:bg-zinc-800 mb-4 text-xs">
+            <div class="bg-white dark:bg-[#09090B] p-5">
+                <span class="text-zinc-400 dark:text-zinc-500 font-mono uppercase text-[10px] tracking-[0.14em] block mb-1.5">
                     {{ __('portfolio.projects.role') }}
                 </span>
-                <span class="font-semibold text-zinc-900 dark:text-zinc-100">
-                    {{ $project->role ?? 'Lead Backend Developer' }}
+                <span class="font-semibold text-zinc-900 dark:text-zinc-100 leading-snug block">
+                    {{ $project->role ?? 'Software Engineer' }}
                 </span>
             </div>
 
-            <div>
-                <span class="text-zinc-400 dark:text-zinc-500 font-mono uppercase block mb-1">Client / Context</span>
-                <span class="font-semibold text-zinc-900 dark:text-zinc-100">
+            <div class="bg-white dark:bg-[#09090B] p-5">
+                <span class="text-zinc-400 dark:text-zinc-500 font-mono uppercase text-[10px] tracking-[0.14em] block mb-1.5">Client / Context</span>
+                <span class="font-semibold text-zinc-900 dark:text-zinc-100 leading-snug block">
                     {{ $project->client_name ?? 'Professional Project' }}
                 </span>
             </div>
 
-            <div>
-                <span class="text-zinc-400 dark:text-zinc-500 font-mono uppercase block mb-1">
-                    {{ __('portfolio.projects.technologies') }}
+            <div class="bg-white dark:bg-[#09090B] p-5">
+                <span class="text-zinc-400 dark:text-zinc-500 font-mono uppercase text-[10px] tracking-[0.14em] block mb-1.5">Timeline</span>
+                <span class="font-semibold text-zinc-900 dark:text-zinc-100 leading-snug block">
+                    @if($project->started_at)
+                        {{ $project->started_at->format('M Y') }} — {{ $project->completed_at?->format('M Y') ?? 'Present' }}
+                    @else
+                        {{ $project->published_at?->format('M Y') ?? '—' }}
+                    @endif
                 </span>
-                <div class="flex flex-wrap gap-1 mt-0.5">
+            </div>
+
+            <div class="bg-white dark:bg-[#09090B] p-5">
+                <span class="text-zinc-400 dark:text-zinc-500 font-mono uppercase text-[10px] tracking-[0.14em] block mb-1.5">Stack Depth</span>
+                <span class="font-semibold text-zinc-900 dark:text-zinc-100 leading-snug block">
+                    {{ $project->technologies->count() }} Technologies
+                </span>
+            </div>
+        </div>
+
+        @if($project->technologies->isNotEmpty())
+            <div class="mb-12 p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/30">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-zinc-400 dark:text-zinc-500">
+                        {{ __('portfolio.projects.technologies') }}
+                    </span>
+                    <span class="text-[10px] font-mono text-zinc-400 dark:text-zinc-500">
+                        {{ str_pad((string) $project->technologies->count(), 2, '0', STR_PAD_LEFT) }} MODULES
+                    </span>
+                </div>
+                <div class="flex flex-wrap gap-2">
                     @foreach($project->technologies as $tech)
-                        <span class="px-2 py-0.5 rounded bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 text-[10px] font-mono">
-                            {{ $tech->name }}
+                        <span class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-lg bg-white dark:bg-[#09090B] border border-zinc-200 dark:border-zinc-800">
+                            <span class="w-6 h-6 rounded-md bg-zinc-950 dark:bg-zinc-50 text-white dark:text-zinc-950 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+                                {{ $tech->initials }}
+                            </span>
+                            <span class="text-[11px] font-semibold text-zinc-700 dark:text-zinc-200">{{ $tech->name }}</span>
                         </span>
                     @endforeach
                 </div>
             </div>
-        </div>
+        @endif
 
         <!-- Main Case Study Content -->
         <div class="space-y-6">
-            <h2 class="text-xl font-bold text-zinc-950 dark:text-zinc-50 pb-2 border-b border-zinc-200 dark:border-zinc-800">
-                {{ __('portfolio.projects.overview') }}
-            </h2>
+            <div>
+                <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-zinc-400 dark:text-zinc-500">// Case Study Breakdown</span>
+                <h2 class="text-xl font-bold text-zinc-950 dark:text-zinc-50 pb-2 border-b border-zinc-200 dark:border-zinc-800 mt-1.5">
+                    {{ __('portfolio.projects.overview') }}
+                </h2>
+            </div>
 
             <div class="editorial-markdown">
                 {!! $project->description_html !!}
@@ -193,6 +260,21 @@
                 </div>
             </div>
         @endif
+
+        <!-- Case Study CTA -->
+        <div class="mt-16 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div>
+                <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 font-semibold">// Build Next</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 mt-1">Have a similar system in mind?</h3>
+                <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">Let's discuss architecture, scope, and delivery timeline.</p>
+            </div>
+            <a href="{{ route('home') }}#contact" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-50 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold transition-colors shrink-0">
+                <span>Start a Conversation</span>
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+            </a>
+        </div>
 
         <!-- Recommended Projects Section -->
         @if($relatedProjects->isNotEmpty())

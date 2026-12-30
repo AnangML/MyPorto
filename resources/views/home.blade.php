@@ -257,7 +257,29 @@
     </div>
 
     <!-- Featured Projects Showcase (Swiss Architectural Grid) -->
-    <section id="work" class="scroll-mt-24 py-16 sm:py-20 border-t border-zinc-200 dark:border-zinc-800 reveal-on-scroll" x-data="{ activeCategory: 'all' }">
+    <section
+        id="work"
+        class="scroll-mt-24 py-16 sm:py-20 border-t border-zinc-200 dark:border-zinc-800 reveal-on-scroll"
+        x-data="{
+            activeCategory: 'all',
+            hoveredProject: null,
+            previewX: 0,
+            previewY: 0,
+            showPreview(project, event) {
+                this.hoveredProject = project;
+                this.movePreview(event);
+            },
+            movePreview(event) {
+                const width = 336;
+                const height = 280;
+                this.previewX = Math.min(Math.max(16, event.clientX + 24), window.innerWidth - width - 16);
+                this.previewY = Math.min(Math.max(16, event.clientY + 24), window.innerHeight - height - 16);
+            },
+            hidePreview() {
+                this.hoveredProject = null;
+            }
+        }"
+    >
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
                 <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 font-semibold"><span class="text-blue-600 dark:text-sky-400">03</span> // Featured Work</span>
@@ -289,6 +311,74 @@
                     </button>
                 @endforeach
             </div>
+        </div>
+
+        <!-- Floating Hover Preview (Editorial Index) -->
+        <div
+            x-show="hoveredProject"
+            x-cloak
+            aria-hidden="true"
+            class="hidden lg:block fixed top-0 left-0 z-40 w-[336px] pointer-events-none"
+            :style="`transform: translate3d(${previewX}px, ${previewY}px, 0)`"
+        >
+            <div class="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#09090B] shadow-2xl shadow-zinc-950/20 dark:shadow-black/50">
+                <div class="aspect-video bg-zinc-100 dark:bg-zinc-900 overflow-hidden relative flex items-center justify-center">
+                    <template x-if="hoveredProject?.cover">
+                        <img :src="hoveredProject.cover" :alt="hoveredProject.title" class="w-full h-full object-cover object-top">
+                    </template>
+                    <template x-if="!hoveredProject?.cover">
+                        <div class="absolute inset-0 swiss-grid-bg flex flex-col items-center justify-center p-5 text-center">
+                            <span class="font-mono text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100" x-text="hoveredProject?.monogram"></span>
+                            <span class="mt-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400" x-text="hoveredProject?.role"></span>
+                        </div>
+                    </template>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.14em] text-zinc-400">
+                        <span class="truncate" x-text="hoveredProject?.categories"></span>
+                        <span class="shrink-0" x-text="hoveredProject?.year"></span>
+                    </div>
+                    <p class="mt-2 text-sm font-bold text-zinc-950 dark:text-zinc-50 leading-snug" x-text="hoveredProject?.title"></p>
+                    <p class="mt-2 text-[10px] font-mono uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400">
+                        {{ __('portfolio.projects.view_case_study') }} &rarr;
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Editorial Selected Work Index -->
+        <div class="mb-10 lg:mb-12 border-t border-zinc-200 dark:border-zinc-800">
+            @foreach($projectIndex as $item)
+                <a
+                    href="{{ $item['url'] }}"
+                    class="group/index grid grid-cols-12 items-center gap-3 sm:gap-4 py-4 sm:py-5 px-1 sm:px-2 border-b border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/40 transition-colors"
+                    @mouseenter="showPreview(@js($item), $event)"
+                    @mousemove="movePreview($event)"
+                    @mouseleave="hidePreview()"
+                >
+                    <span class="col-span-2 sm:col-span-1 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">{{ $item['number'] }}</span>
+
+                    <div class="col-span-8 sm:col-span-5 min-w-0">
+                        <h3 class="text-base sm:text-xl font-bold tracking-[-0.02em] text-zinc-950 dark:text-zinc-50 truncate group-hover/index:text-blue-600 dark:group-hover/index:text-sky-400 transition-colors">
+                            {{ $item['title'] }}
+                        </h3>
+                        <p class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 truncate mt-0.5">
+                            {{ $item['role'] }}
+                        </p>
+                    </div>
+
+                    <div class="hidden sm:block sm:col-span-4 text-[11px] font-mono uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400 truncate">
+                        {{ $item['categories'] }}
+                    </div>
+
+                    <div class="col-span-2 sm:col-span-2 flex items-center justify-end gap-2 text-[11px] font-mono text-zinc-400 dark:text-zinc-500">
+                        <span>{{ $item['year'] }}</span>
+                        <svg class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/index:translate-x-0.5 group-hover/index:-translate-y-0.5 text-zinc-400 group-hover/index:text-blue-600 dark:group-hover/index:text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 17L17 7M17 7H7M17 7V17" />
+                        </svg>
+                    </div>
+                </a>
+            @endforeach
         </div>
 
         <!-- Project Cards Grid (Spotlight + Balanced 3-Column Row) -->
@@ -331,16 +421,24 @@
                                 <img 
                                     src="{{ $project->cover_image_url }}" 
                                     alt="{{ $project->title }}" 
-                                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                                    class="w-full h-full object-cover object-top grayscale-[20%] group-hover/thumb:grayscale-0 transition-all duration-500 group-hover/thumb:scale-[1.03]"
                                     loading="lazy"
                                 />
+                                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/20 via-transparent to-transparent opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300"></div>
                             @else
-                                <div class="text-center relative z-10">
-                                    <span class="font-mono text-[10px] font-semibold text-zinc-600 dark:text-zinc-300 uppercase tracking-widest px-2.5 py-1 rounded bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 inline-block mb-1.5">
+                                <div class="absolute inset-0 swiss-grid-bg flex flex-col items-center justify-center p-5 text-center">
+                                    <span class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+                                        {{ $project->monogram }}
+                                    </span>
+                                    <span class="mt-2 font-mono text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">
                                         {{ $project->role ?? 'Backend Architecture' }}
                                     </span>
-                                    <div class="text-sm font-bold text-zinc-950 dark:text-zinc-50 tracking-tight px-3 line-clamp-1">
-                                        {{ $project->title }}
+                                    <div class="mt-3 flex flex-wrap justify-center gap-1.5">
+                                        @foreach($project->technologies->take(3) as $tech)
+                                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/85 dark:bg-zinc-950/85 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300">
+                                                {{ $tech->name }}
+                                            </span>
+                                        @endforeach
                                     </div>
                                 </div>
                             @endif

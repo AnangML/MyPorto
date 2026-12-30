@@ -61,6 +61,10 @@
         font-variant-numeric: tabular-nums;
     }
 
+    [x-cloak] {
+        display: none !important;
+    }
+
     /* Subtle Swiss Architectural Micro-Grid */
     .swiss-grid-bg {
         background-image: linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),

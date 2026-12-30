@@ -16,4 +16,14 @@ class Technology extends Model
     {
         return $this->belongsToMany(Project::class, 'project_technology');
     }
+
+    /**
+     * Two-letter monogram used for technology stack badges.
+     */
+    public function getInitialsAttribute(): string
+    {
+        $clean = preg_replace('/[^A-Za-z0-9]/', '', $this->name) ?? '';
+
+        return $clean !== '' ? mb_strtoupper(mb_substr($clean, 0, 2)) : 'T';
+    }
 }
