@@ -374,20 +374,91 @@
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                         <span>{{ __('portfolio.cv.pdf_active_label') }}</span>
                     </div>
-                    <span class="text-[11px] font-mono text-zinc-400 truncate">{{ basename($profile->cv_file_path) }}</span>
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-[11px] font-mono text-zinc-400 truncate">{{ basename($profile->cv_file_path) }}</span>
+                        <a
+                            href="{{ route('cv.preview') }}?v={{ $profile->updated_at?->timestamp }}"
+                            target="_blank"
+                            rel="noopener"
+                            class="inline-flex items-center px-2.5 py-1 rounded-md bg-white dark:bg-[#09090B] border border-zinc-200 dark:border-zinc-800 text-[11px] font-semibold text-zinc-700 dark:text-zinc-200 hover:border-zinc-950 dark:hover:border-zinc-500 transition-colors shrink-0"
+                        >
+                            {{ __('portfolio.cv.open_pdf') }}
+                        </a>
+                    </div>
                 </div>
 
-                <div class="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#09090B]">
-                    <iframe
-                        src="{{ route('cv.preview') }}?v={{ $profile->updated_at?->timestamp }}"
-                        class="w-full h-[80vh] min-h-[560px]"
-                        title="{{ __('portfolio.cv.page_title', ['name' => $name]) }}"
-                    ></iframe>
+                <div class="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-[#09090B]">
+                    <div
+                        id="cv-pdf-preview"
+                        data-pdf-url="{{ route('cv.preview') }}?v={{ $profile->updated_at?->timestamp }}"
+                        class="w-full min-h-[560px] p-3 sm:p-6 space-y-4"
+                    >
+                        <div class="flex items-center justify-center py-16 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                            {{ __('portfolio.cv.pdf_loading') }}
+                        </div>
+                    </div>
                 </div>
 
                 <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-3 px-1">
                     {{ __('portfolio.cv.pdf_fallback_hint') }}
                 </p>
+
+                <script type="module">
+                    (function () {
+                        const container = document.getElementById('cv-pdf-preview');
+                        if (!container) {
+                            return;
+                        }
+
+                        const url = container.dataset.pdfUrl;
+
+                        const renderNativeFallback = () => {
+                            container.innerHTML = '';
+                            container.classList.remove('p-3', 'sm:p-6', 'space-y-4');
+                            const iframe = document.createElement('iframe');
+                            iframe.src = url;
+                            iframe.className = 'w-full h-[80vh] min-h-[560px]';
+                            iframe.title = 'CV PDF';
+                            container.appendChild(iframe);
+                        };
+
+                        (async () => {
+                            try {
+                                const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+                                pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+
+                                const pdf = await pdfjs.getDocument({ url }).promise;
+                                container.innerHTML = '';
+
+                                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                                const targetWidth = 1000;
+
+                                for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+                                    const page = await pdf.getPage(pageNumber);
+                                    const baseViewport = page.getViewport({ scale: 1 });
+                                    const viewport = page.getViewport({ scale: targetWidth / baseViewport.width });
+
+                                    const canvas = document.createElement('canvas');
+                                    canvas.width = Math.floor(viewport.width * dpr);
+                                    canvas.height = Math.floor(viewport.height * dpr);
+                                    canvas.style.width = '100%';
+                                    canvas.style.height = 'auto';
+                                    canvas.className = 'block w-full h-auto rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white shadow-sm';
+                                    container.appendChild(canvas);
+
+                                    await page.render({
+                                        canvasContext: canvas.getContext('2d'),
+                                        viewport,
+                                        transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null,
+                                    }).promise;
+                                }
+                            } catch (error) {
+                                console.error('PDF preview failed:', error);
+                                renderNativeFallback();
+                            }
+                        })();
+                    })();
+                </script>
             </div>
         @endif
     </section>

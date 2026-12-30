@@ -263,7 +263,7 @@ class PublicPortfolioTest extends TestCase
         $response->assertSee('Centralized Certificate Management System');
         $response->assertSee('Laravel Framework');
         $response->assertSee("viewMode: 'web'", false);
-        $response->assertDontSee('<iframe', false);
+        $response->assertDontSee('id="cv-pdf-preview"', false);
     }
 
     public function test_cv_preview_route_redirects_when_file_not_uploaded(): void
@@ -283,7 +283,8 @@ class PublicPortfolioTest extends TestCase
         $viewResponse = $this->get(route('cv.view'));
         $viewResponse->assertStatus(200);
         $viewResponse->assertSee(route('cv.preview'), false);
-        $viewResponse->assertSee('<iframe', false);
+        $viewResponse->assertSee('id="cv-pdf-preview"', false);
+        $viewResponse->assertSee('data-pdf-url', false);
         $viewResponse->assertSee("viewMode: 'pdf'", false);
 
         $previewResponse = $this->get(route('cv.preview'));
