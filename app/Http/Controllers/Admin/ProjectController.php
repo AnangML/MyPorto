@@ -45,6 +45,8 @@ class ProjectController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        $this->normalizeUrlFields($request, ['project_url', 'repository_url']);
+
         $validated = $request->validate([
             'title_id' => ['required', 'string', 'max:255'],
             'title_en' => ['required', 'string', 'max:255'],
@@ -137,6 +139,8 @@ class ProjectController extends Controller
      */
     public function update(Request $request, Project $project): RedirectResponse
     {
+        $this->normalizeUrlFields($request, ['project_url', 'repository_url']);
+
         $validated = $request->validate([
             'title_id' => ['required', 'string', 'max:255'],
             'title_en' => ['required', 'string', 'max:255'],
@@ -262,5 +266,29 @@ class ProjectController extends Controller
         $project->delete();
 
         return redirect()->route('admin.projects.index')->with('success', 'Proyek "'.$title.'" berhasil dihapus.');
+    }
+
+    /**
+     * Normalize URL inputs so bare domains are accepted as https URLs.
+     *
+     * @param  array<int, string>  $fields
+     */
+    private function normalizeUrlFields(Request $request, array $fields): void
+    {
+        foreach ($fields as $field) {
+            $value = $request->input($field);
+
+            if (! is_string($value)) {
+                continue;
+            }
+
+            $value = trim($value);
+
+            if ($value !== '' && ! preg_match('/^https?:\/\//i', $value)) {
+                $value = 'https://'.$value;
+            }
+
+            $request->merge([$field => $value === '' ? null : $value]);
+        }
     }
 }

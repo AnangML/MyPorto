@@ -224,6 +224,36 @@ class AdminPanelTest extends TestCase
         $this->assertDatabaseMissing('projects', ['id' => $project->id]);
     }
 
+    public function test_admin_can_store_bare_domain_project_url_and_it_renders_publicly(): void
+    {
+        $response = $this->actingAs($this->admin)->post('/admin/projects', [
+            'title_id' => 'Aplikasi Demo Publik',
+            'title_en' => 'Public Demo Application',
+            'slug' => 'aplikasi-demo-publik',
+            'summary_id' => 'Ringkasan aplikasi demo yang sudah di-deploy.',
+            'summary_en' => 'Summary of the deployed demo application.',
+            'description_id' => 'Deskripsi lengkap aplikasi demo.',
+            'description_en' => 'Complete description of the demo application.',
+            'project_url' => 'demo.example.com',
+            'status' => 'published',
+            'is_featured' => '1',
+            'sort_order' => 1,
+        ]);
+
+        $response->assertRedirect('/admin/projects');
+
+        $project = Project::where('slug', 'aplikasi-demo-publik')->firstOrFail();
+        $this->assertSame('https://demo.example.com', $project->project_url);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('https://demo.example.com', false);
+
+        $this->get(route('projects.show', $project->slug))
+            ->assertOk()
+            ->assertSee('https://demo.example.com', false);
+    }
+
     public function test_admin_can_upload_and_manage_project_cover_image_and_screenshots(): void
     {
         Storage::fake('public');
