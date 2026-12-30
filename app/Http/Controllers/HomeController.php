@@ -51,20 +51,6 @@ class HomeController extends Controller
             ->take(6)
             ->get();
 
-        $projectIndex = $projects->values()->map(function (Project $project, int $index): array {
-            return [
-                'number' => str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT),
-                'slug' => $project->slug,
-                'title' => $project->title,
-                'role' => $project->role ?? 'Software Engineering',
-                'categories' => $project->categories->pluck('name')->implode(' / '),
-                'year' => $project->started_at?->format('Y') ?? $project->published_at?->format('Y') ?? '',
-                'cover' => $project->cover_image_url,
-                'monogram' => $project->monogram,
-                'url' => route('projects.show', $project->slug),
-            ];
-        })->all();
-
-        return view('home', compact('profile', 'categories', 'projects', 'projectIndex', 'skills', 'experiences', 'trainings', 'posts'));
+        return view('home', compact('profile', 'categories', 'projects', 'skills', 'experiences', 'trainings', 'posts'));
     }
 }
